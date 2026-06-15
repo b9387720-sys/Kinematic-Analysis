@@ -1,0 +1,1740 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصه النمر | م. مسلم ابراهيم & أ.د. أحمد سعيد</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        tiger: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            200: '#fde68a',
+                            300: '#fcd34d',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                            800: '#92400e',
+                            900: '#78350f',
+                            glow: '#ff9900'
+                        },
+                        cyber: {
+                            dark: '#0a0b10',
+                            card: '#121420',
+                            border: '#1f2438',
+                            text: '#f3f4f6',
+                            accent: '#3b82f6'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Cairo', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'bounce-soft': 'bounceSoft 2s infinite',
+                        'spin-slow': 'spin 12s linear infinite',
+                    },
+                    keyframes: {
+                        bounceSoft: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-6px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Custom Web Fonts (Cairo & Inter) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Cairo', 'Inter', sans-serif;
+            background-color: #07080d;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(245, 158, 11, 0.08) 0, transparent 50%),
+                radial-gradient(at 50% 100%, rgba(59, 130, 246, 0.08) 0, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(245, 158, 11, 0.05) 0, transparent 40%);
+            background-attachment: fixed;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0b10;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #222738;
+            border-radius: 99px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f59e0b;
+        }
+
+        .tiger-gradient {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 50%, #78350f 100%);
+        }
+
+        .tiger-glass {
+            background: rgba(18, 20, 32, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(245, 158, 11, 0.15);
+        }
+
+        .glow-hover:hover {
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.35);
+            border-color: rgba(245, 158, 11, 0.5);
+            transform: translateY(-2px);
+        }
+
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printable-certificate, #printable-certificate * {
+                visibility: visible;
+            }
+            #printable-certificate {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: 100%;
+            }
+        }
+    </style>
+</head>
+<body class="text-gray-100 flex flex-col min-h-screen selection:bg-tiger-500 selection:text-black">
+
+    <!-- Confetti & Sound Canvas Overlay -->
+    <canvas id="confetti-canvas" class="fixed top-0 left-0 w-full h-full pointer-events-none z-50"></canvas>
+
+    <header class="sticky top-0 z-40 w-full border-b border-cyber-border bg-cyber-dark/85 backdrop-blur-md transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            
+            <!-- Logo area -->
+            <div class="flex items-center space-x-4 space-x-reverse">
+                <div class="relative group">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-tiger-500 to-amber-600 rounded-xl blur opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
+                    <div class="relative bg-cyber-dark px-3 py-3 rounded-xl flex items-center justify-center border border-tiger-500/30">
+                        <!-- Updated Tiger Logo appropriate for the platform name -->
+                        <i class="fa-solid fa-shield-cat text-3xl text-tiger-500 animate-pulse-slow"></i>
+                    </div>
+                </div>
+                <div>
+                    <span class="text-2xl font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-tiger-400 via-amber-500 to-tiger-600 block">بوابة النّمر التعليمية</span>
+                    <span class="text-[10px] text-gray-400 block -mt-1 font-bold tracking-widest">KINETICS & KINEMATICS TESTING SYSTEM</span>
+                </div>
+            </div>
+
+            <!-- Credits area (Muslim & Dr. Ahmed) -->
+            <div class="hidden md:flex items-center gap-6 text-sm">
+                <div class="flex items-center gap-3 border-r border-cyber-border pr-5 py-1">
+                    <span class="text-gray-400">تصميم :</span>
+                    <div class="px-3 py-1 bg-amber-500/10 border border-amber-500/30 text-tiger-300 rounded-lg font-bold">
+                        م. مسلم ابراهيم
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 border-r border-cyber-border pr-5 py-1">
+                    <span class="text-gray-400">أستاذ ومحاضر المادة:</span>
+                    <div class="px-3 py-1 bg-blue-500/10 border border-blue-500/30 text-blue-300 rounded-lg font-bold">
+                        أ.د. أحمد سعيد
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile menu trigger / info -->
+            <div class="md:hidden">
+                <button onclick="toggleMobileCredits()" class="p-2 text-tiger-400 hover:text-tiger-300 focus:outline-none bg-tiger-500/10 border border-tiger-500/20 rounded-lg">
+                    <i class="fa-solid fa-users"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Credits Panel -->
+        <div id="mobile-credits" class="hidden md:hidden bg-cyber-card border-b border-cyber-border px-4 py-3 text-sm animate-fadeIn">
+            <div class="flex flex-col gap-2">
+                <div class="flex items-center justify-between">
+                    <span class="text-gray-400 text-xs">إعداد وتصميم الطالب:</span>
+                    <span class="text-tiger-400 font-bold">م. مسلم ابراهيم</span>
+                </div>
+                <div class="flex items-center justify-between border-t border-cyber-border/40 pt-2">
+                    <span class="text-gray-400 text-xs">أستاذ المادة الفاضل:</span>
+                    <span class="text-blue-400 font-bold">أ.د. أحمد سعيد</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content wrapper -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col gap-8">
+        
+        <!-- ================= LANDING STATE ================= -->
+        <section id="state-landing" class="block space-y-8 animate-fadeIn">
+            <!-- Hero Announcement Panel -->
+            <div class="relative rounded-3xl overflow-hidden border border-tiger-500/25 bg-gradient-to-br from-tiger-900/40 via-cyber-card to-cyber-dark p-8 md:p-12 text-center shadow-2xl">
+                <div class="absolute inset-0 bg-[radial-gradient(#f59e0b_1px,transparent_1px)] [background-size:16px_16px] opacity-10"></div>
+                
+                <div class="relative z-10 max-w-3xl mx-auto space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-tiger-500/10 border border-tiger-500/30 text-tiger-400 text-xs font-bold uppercase tracking-widest animate-pulse">
+                        <i class="fa-solid fa-bolt"></i> نظام الاختبار الذكي المتكامل 
+                    </div>
+                    
+                    <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-white leading-tight">
+                         <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-tiger-400 via-amber-500 to-amber-200">بوابة النَّمِر </span>
+                    </h1>
+                    
+                    <p class="text-gray-300 text-lg leading-relaxed">
+                        مرحباً بك  (Degrees of Freedom) وآليات الحركة (Mechanisms). يحتوي هذا الاختبار على <span class="text-tiger-400 font-extrabold text-xl">100 سؤال كاملة</span> ومفصلة منسقة بعناية لتبسيط المادة وتدريبك بكفاءة عالية.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 max-w-2xl mx-auto text-sm">
+                        <div class="bg-cyber-dark/60 p-4 rounded-xl border border-cyber-border/60">
+                            <span class="text-tiger-400 block text-lg font-bold">5 فصول متكاملة</span>
+                            <span class="text-gray-400 text-xs">تغطي كامل المنهج الأكاديمي</span>
+                        </div>
+                        <div class="bg-cyber-dark/60 p-4 rounded-xl border border-cyber-border/60">
+                            <span class="text-amber-500 block text-lg font-bold">10 دقائق / فصل</span>
+                            <span class="text-gray-400 text-xs">لتدريبك على سرعة التفكير</span>
+                        </div>
+                        <div class="bg-cyber-dark/60 p-4 rounded-xl border border-cyber-border/60">
+                            <span class="text-blue-400 block text-lg font-bold">شهادة معتمدة</span>
+                            <span class="text-gray-400 text-xs">تمنح فور الحصول على الدرجة الكاملة</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- User Information & Mode Selection Box -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Left panel for user settings & initiation -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="tiger-glass p-6 md:p-8 rounded-2xl shadow-xl space-y-6">
+                        <h2 class="text-xl md:text-2xl font-bold flex items-center gap-3 text-white border-b border-cyber-border pb-4">
+                            <i class="fa-solid fa-address-card text-tiger-500"></i> بيانات ومحاور الاختبار
+                        </h2>
+
+                        <!-- Name Input Field -->
+                        <div class="space-y-2">
+                            <label for="student-name" class="block text-sm font-semibold text-gray-300">
+                                اسم الطالب بالكامل (لاستخراج شهادة التقدير بنجاح) <span class="text-red-500">*</span>
+                            </label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-gray-400">
+                                    <i class="fa-solid fa-user-graduate"></i>
+                                </div>
+                                <input type="text" id="student-name" placeholder="أدخل اسمك ..." 
+                                    class="block w-full pr-10 pl-4 py-3 bg-cyber-dark border border-cyber-border rounded-xl text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-tiger-500 focus:border-tiger-500 transition-all duration-300 text-base">
+                            </div>
+                        </div>
+
+                        <!-- Chapter/Section Selection Cards -->
+                        <div class="space-y-3">
+                            <label class="block text-sm font-semibold text-gray-300">
+                                اختر الجزء الميكانيكي المراد خوض اختباره الآن:
+                            </label>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="chapter-selection-grid">
+                                <!-- Dynamic generated chapters with JS -->
+                            </div>
+                        </div>
+
+                        <!-- Action Launch Button -->
+                        <div class="pt-2">
+                            <button onclick="startTest()" class="w-full py-4 px-6 rounded-xl font-bold text-lg text-black tiger-gradient hover:opacity-95 shadow-lg shadow-tiger-500/10 hover:shadow-tiger-500/20 active:scale-95 transition-all duration-300 flex items-center justify-center gap-3">
+                                <i class="fa-solid fa-rocket animate-bounce"></i> ابدأ الاختبار الآن
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right dynamic mechanical visual block -->
+                <div class="lg:col-span-5 tiger-glass p-6 rounded-2xl flex flex-col items-center justify-between min-h-[400px]">
+                    <div class="w-full flex items-center justify-between border-b border-cyber-border pb-3 mb-4">
+                        <span class="font-bold text-sm text-tiger-400 flex items-center gap-2">
+                            <i class="fa-solid fa-gears animate-spin-slow text-tiger-500"></i> محاكي الآليات الكينماتيكية (Interactive Linkage Simulator)
+                        </span>
+                    </div>
+                    
+                    <!-- Dynamic interactive Canvas showing actual kinematics animations! -->
+                    <div class="relative w-full aspect-video bg-cyber-dark border border-cyber-border/80 rounded-xl overflow-hidden flex items-center justify-center">
+                        <canvas id="mechanical-simulator" class="absolute top-0 left-0 w-full h-full"></canvas>
+                        <div class="absolute bottom-2 left-2 bg-cyber-dark/80 px-2.5 py-1 rounded text-[10px] text-gray-400 border border-cyber-border flex items-center gap-1">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span> محاكاة حية ثنائية الأبعاد لـ <span id="simulated-mechanism-name" class="text-tiger-400 font-bold">Four-Bar Linkage</span>
+                        </div>
+                    </div>
+
+                    <div class="text-xs text-gray-400 leading-relaxed mt-4 space-y-2">
+                        <p class="flex items-center gap-1.5"><i class="fa-solid fa-circle-info text-tiger-500"></i> تظهر هذه المحاكاة آلية نقل الحركة لتوضيح الفارق العملي بين الحركة والقيود.</p>
+                        <p class="flex items-center gap-1.5"><i class="fa-solid fa-graduation-cap text-blue-400"></i> يمكنك التبديل بين محاكاة (مرفق المكبس Slider-Crank) و (الحركة الرباعية) تلقائياً!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tiger-glass p-8 rounded-3xl mt-8 shadow-2xl">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Summary Section -->
+                    <div class="space-y-4">
+                        <h2 class="text-2xl font-black text-white flex items-center gap-3 border-b border-cyber-border pb-3">
+                            <i class="fa-solid fa-book-open text-amber-500"></i> ملخص الكينماتيكا (الملف)
+                        </h2>
+                        <p class="text-gray-300 leading-relaxed text-sm text-justify">
+                            يقدم هذا الملف بيئة تفاعلية شاملة لتعلم واختبار مفاهيم <strong>التحليل الكينماتيكي وتخليق الآليات (Kinematics Analysis)</strong>. يهدف إلى مساعدة المهندسين والطلاب على فهم هندسة الحركة، الموضع، السرعة، والعجلة للميكانيزمات المختلفة دون التطرق للقوى المسببة لها. من خلال محاكي بصري تفاعلي ومجموعة ضخمة من الأسئلة المتدرجة، يغطي المنهج حسابات درجات الحرية، تحديد أنواع الوصلات والقيود، وتطبيق هذه المبادئ في برامج التصميم الميكانيكي (CAD) للوصول إلى تصميمات متزنة وفعالة.
+                        </p>
+                    </div>
+
+                    <!-- Key Points Section -->
+                    <div class="space-y-4">
+                        <h2 class="text-2xl font-black text-white flex items-center gap-3 border-b border-cyber-border pb-3">
+                            <i class="fa-solid fa-list-check text-tiger-500"></i> أهم النقاط التعليمية
+                        </h2>
+                        <ul class="space-y-3 text-sm text-gray-300">
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-emerald-500 mt-1"></i>
+                                <span><strong>حساب درجات الحرية (DOF):</strong> باستخدام معادلة جريبلر لتحديد قدرة الآلية على الحركة بناءً على عدد الوصلات وأنواع المفاصل.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-emerald-500 mt-1"></i>
+                                <span><strong>أنواع الوصلات (Joints):</strong> الدوارة (Revolute)، المنزلقة (Prismatic)، الكروية (Spherical)، وتأثير كل منها على تقييد الحركة.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-emerald-500 mt-1"></i>
+                                <span><strong>أنواع القيود (Constraints):</strong> التفريق بين الهولونومي (يعتمد عالموضع) والغير هولونومي، والسكليرونومي (مستقل عن الزمن) والرينومي.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-emerald-500 mt-1"></i>
+                                <span><strong>المخططات الهيكلية (Kinematic Diagrams):</strong> تبسيط الآليات المعقدة إلى خطوط ونقاط لفهم مراكز الدوران ومسارات الحركة بوضوح.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tiger-glass p-8 rounded-3xl mt-8 shadow-2xl mb-12">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between border-b border-cyber-border pb-4 mb-6 gap-4">
+                    <div>
+                        <h2 class="text-2xl font-black text-white flex items-center gap-3">
+                            <i class="fa-solid fa-language text-blue-400"></i> بنك الأسئلة الشامل (مترجم ومشروح)
+                        </h2>
+                        <p class="text-gray-400 text-xs mt-2">قائمة بجميع الأسئلة الـ 100 الموجودة في النظام مع ترجمتها وشرح مبسط لكل سؤال.</p>
+                    </div>
+                    <button onclick="toggleQuestionBank()" class="px-5 py-2.5 bg-tiger-500 hover:bg-tiger-400 text-black font-bold rounded-xl text-sm transition duration-300 flex items-center gap-2 w-full sm:w-auto justify-center shadow-lg shadow-tiger-500/20">
+                        <i class="fa-solid fa-eye"></i> عرض / إخفاء بنك الأسئلة
+                    </button>
+                </div>
+
+                <!-- Hidden by default, populated dynamically by JS -->
+                <div id="question-bank-container" class="hidden space-y-4 max-h-[600px] overflow-y-auto pr-2 custom-scrollbar">
+                    <div class="text-center py-8 text-gray-400" id="qb-loading-state">
+                        <i class="fa-solid fa-spinner fa-spin text-3xl mb-3 text-tiger-500"></i>
+                        <p>جاري تحميل وترجمة بنك الأسئلة بالكامل...</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ================= QUIZ STATE ================= -->
+        <section id="state-quiz" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-start animate-fadeIn">
+            
+            <!-- Left bar (Navigation / Timer / Question progress map) -->
+            <div class="lg:col-span-4 space-y-6 sticky lg:top-24">
+                
+                <!-- Countdown Timer & Meta -->
+                <div class="tiger-glass p-5 rounded-2xl flex flex-col gap-4 shadow-xl">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2.5 text-sm text-gray-300">
+                            <span class="p-1.5 bg-tiger-500/10 rounded-lg text-tiger-400"><i class="fa-solid fa-clock"></i></span>
+                            <span>الوقت المتبقي للجزء المحدد:</span>
+                        </div>
+                        <div id="quiz-timer" class="text-2xl font-black text-amber-500 font-mono tracking-wider animate-pulse">10:00</div>
+                    </div>
+                    <!-- ProgressBar of time -->
+                    <div class="w-full bg-cyber-dark h-2 rounded-full overflow-hidden border border-cyber-border/60">
+                        <div id="quiz-timer-bar" class="bg-gradient-to-r from-tiger-500 to-amber-600 h-full transition-all duration-1000" style="width: 100%;"></div>
+                    </div>
+                </div>
+
+                <!-- Current chapter summary badge -->
+                <div class="bg-gradient-to-r from-cyber-card to-cyber-dark p-4 rounded-xl border border-cyber-border flex items-center justify-between">
+                    <div>
+                        <span class="text-[10px] text-tiger-400 font-bold block">الفصل النشط حالياً:</span>
+                        <span id="active-chapter-title" class="text-sm font-bold text-white block truncate max-w-[220px]">تحميل...</span>
+                    </div>
+                    <span id="active-chapter-badge" class="bg-tiger-500/15 border border-tiger-500/30 text-tiger-400 text-xs px-2.5 py-1 rounded-full font-bold">باقي 0</span>
+                </div>
+
+                <!-- Dynamic question map (Jump dots) -->
+                <div class="tiger-glass p-5 rounded-2xl space-y-4">
+                    <span class="text-xs font-semibold text-gray-400 block border-b border-cyber-border/60 pb-2">خريطة التقدم والأسئلة لسهولة التنقل:</span>
+                    <div class="grid grid-cols-6 sm:grid-cols-8 md:grid-cols-10 lg:grid-cols-6 gap-2" id="question-navigator-grid">
+                        <!-- Filled by JS with dots -->
+                    </div>
+                    <div class="flex flex-wrap gap-x-4 gap-y-2 pt-2 text-[10px] text-gray-400 border-t border-cyber-border/40">
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 bg-tiger-600 rounded"></span> محول حالياً</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 bg-cyber-dark border border-amber-500/30 rounded"></span> تم الإجابة</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 bg-cyber-dark border border-gray-700 rounded"></span> معلق</span>
+                    </div>
+                </div>
+
+                <!-- Technical interactive visual panel inside quiz -->
+                <div class="hidden lg:block tiger-glass p-5 rounded-2xl text-center space-y-3">
+                    <span class="text-xs text-tiger-400 font-bold block uppercase tracking-wider"><i class="fa-solid fa-cubes-stacked"></i> آلية الحركة المقابلة للأسئلة</span>
+                    <div class="relative w-full aspect-square bg-cyber-dark border border-cyber-border/60 rounded-xl overflow-hidden">
+                        <canvas id="quiz-side-simulator" class="absolute top-0 left-0 w-full h-full"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right / Center panel for the active question -->
+            <div class="lg:col-span-8 space-y-6">
+                
+                <!-- Dynamic main card of Question -->
+                <div id="question-main-card" class="tiger-glass p-6 md:p-8 rounded-3xl shadow-2xl space-y-6 min-h-[400px] flex flex-col justify-between">
+                    
+                    <div class="space-y-6">
+                        <!-- Top header of card -->
+                        <div class="flex items-center justify-between border-b border-cyber-border pb-4">
+                            <span class="text-xs text-gray-400 font-bold uppercase tracking-wider">سؤال <span id="card-question-index" class="text-tiger-400 font-black text-base">0</span> من <span id="card-total-questions" class="text-gray-300">0</span></span>
+                            
+                            <div class="flex items-center gap-2">
+                                <button onclick="triggerTTS()" class="p-2 text-gray-400 hover:text-white transition rounded-lg hover:bg-cyber-dark" title="قراءة السؤال بصوت اصطناعي">
+                                    <i class="fa-solid fa-volume-high"></i>
+                                </button>
+                                <span class="bg-blue-500/10 text-blue-400 text-[10px] font-bold px-2.5 py-1 rounded border border-blue-500/20 uppercase">Kinematics</span>
+                            </div>
+                        </div>
+
+                        <!-- Question text rendering -->
+                        <div class="space-y-3">
+                            <p id="card-question-text" class="text-lg md:text-xl font-bold text-white leading-relaxed select-text" dir="ltr">
+                                Loading question text...
+                            </p>
+                        </div>
+
+                        <!-- Embedded illustrative dynamic drawing if needed -->
+                        <div id="question-drawing-container" class="hidden border border-cyber-border/60 bg-cyber-dark/80 rounded-2xl p-4 flex flex-col items-center justify-center">
+                            <svg id="question-svg-illustration" class="w-full max-w-[280px] h-[160px]" viewBox="0 0 200 120"></svg>
+                            <span id="question-svg-caption" class="text-[10px] text-gray-400 mt-2 text-center block font-bold"></span>
+                        </div>
+
+                        <!-- Options selection grid -->
+                        <div class="grid grid-cols-1 gap-3.5 pt-4" id="card-options-container">
+                            <!-- Filled dynamically with options (a, b, c, d) -->
+                        </div>
+                    </div>
+
+                    <!-- Card footer commands -->
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-cyber-border/60 pt-6 mt-6">
+                        
+                        <!-- Hint button -->
+                        <button onclick="revealHint()" class="w-full sm:w-auto px-4 py-2.5 bg-tiger-500/10 hover:bg-tiger-500/20 text-tiger-400 border border-tiger-500/30 rounded-xl text-xs font-bold transition duration-300 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-lightbulb text-amber-400 animate-pulse"></i> طلب مساعدة / تلميح للحل
+                        </button>
+
+                        <div class="flex items-center justify-between sm:justify-end gap-3 w-full sm:w-auto">
+                            <!-- Prev button -->
+                            <button id="btn-prev-question" onclick="navigateQuestion(-1)" class="px-5 py-2.5 bg-cyber-dark hover:bg-cyber-card border border-cyber-border rounded-xl text-xs text-gray-300 font-bold transition duration-300 flex items-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed">
+                                <i class="fa-solid fa-arrow-right"></i> السابق
+                            </button>
+
+                            <!-- Next button -->
+                            <button id="btn-next-question" onclick="navigateQuestion(1)" class="px-5 py-2.5 bg-tiger-500 hover:bg-tiger-400 text-black rounded-xl text-xs font-bold transition duration-300 flex items-center gap-1.5">
+                                التالي <i class="fa-solid fa-arrow-left"></i>
+                            </button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Instant feedback banner -->
+                <div id="instant-feedback" class="hidden transition-all duration-300 p-4 rounded-xl border flex items-center gap-3 animate-fadeIn">
+                    <span id="feedback-icon" class="text-xl"></span>
+                    <span id="feedback-message" class="font-bold text-sm"></span>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ================= RESULTS STATE ================= -->
+        <section id="state-results" class="hidden space-y-8 animate-fadeIn">
+            
+            <!-- Summary statistics and appreciation banner -->
+            <div class="tiger-glass p-8 rounded-3xl shadow-2xl relative overflow-hidden">
+                <div class="absolute -top-16 -left-16 w-32 h-32 bg-tiger-500/10 rounded-full blur-2xl"></div>
+                <div class="absolute -bottom-16 -right-16 w-32 h-32 bg-blue-500/10 rounded-full blur-2xl"></div>
+
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    
+                    <!-- Left circular chart and grade -->
+                    <div class="lg:col-span-5 flex flex-col items-center justify-center text-center space-y-4 border-b lg:border-b-0 lg:border-l border-cyber-border pb-6 lg:pb-0 lg:pl-8">
+                        <span class="text-xs text-gray-400 font-bold uppercase tracking-wider">التقدير النهائي العام</span>
+                        
+                        <!-- High tech score indicator ring -->
+                        <div class="relative w-44 h-44 flex items-center justify-center">
+                            <svg class="w-full h-full transform -rotate-90" viewBox="0 0 120 120">
+                                <circle cx="60" cy="60" r="50" class="stroke-cyber-dark fill-none" stroke-width="8" />
+                                <circle cx="60" cy="60" r="50" id="result-circle" class="stroke-tiger-500 fill-none transition-all duration-1000" stroke-width="8" stroke-dasharray="314" stroke-dashoffset="314" />
+                            </svg>
+                            <div class="absolute flex flex-col items-center justify-center">
+                                <span id="result-percentage" class="text-4xl font-black text-white font-mono">0%</span>
+                                <span id="result-raw" class="text-xs text-gray-400 font-bold mt-1">0 من 0 صح</span>
+                            </div>
+                        </div>
+
+                        <!-- Appraisal badge -->
+                        <div id="result-appraisal-box" class="px-4 py-1.5 rounded-full text-xs font-bold border">
+                            تحميل...
+                        </div>
+                    </div>
+
+                    <!-- Right analytical breakdown -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="space-y-2">
+                            <h2 class="text-2xl font-black text-white">تحليل أداء النمر كينماتيكياً</h2>
+                            <p class="text-xs text-gray-400">سجل رقمي لمستواك الحركي وهندسة درجات الحرية.</p>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-cyber-dark/60 p-4 rounded-xl border border-cyber-border">
+                                <span class="text-gray-400 text-xs block">اسم الطالب</span>
+                                <span id="result-student-name" class="text-white font-bold block truncate">زائر</span>
+                            </div>
+                            <div class="bg-cyber-dark/60 p-4 rounded-xl border border-cyber-border">
+                                <span class="text-gray-400 text-xs block">التقدير الأكاديمي</span>
+                                <span id="result-grade" class="text-tiger-400 font-bold block">ممتاز</span>
+                            </div>
+                        </div>
+
+                        <!-- Custom dynamic advice based on grade -->
+                        <div class="bg-amber-500/10 p-4 rounded-xl border border-amber-500/20 flex gap-3">
+                            <span class="text-2xl text-tiger-400"><i class="fa-solid fa-compass"></i></span>
+                            <div>
+                                <span class="text-xs text-gray-300 font-bold block">نصيحة المنصة الهندسية لك:</span>
+                                <span id="result-advice" class="text-sm text-gray-400 mt-1 block"></span>
+                            </div>
+                        </div>
+
+                        <!-- Control buttons of results -->
+                        <div class="flex flex-wrap gap-3 pt-2">
+                            <button onclick="resetTest()" class="px-6 py-3 rounded-xl font-bold text-sm bg-tiger-500 hover:bg-tiger-400 text-black transition duration-300 flex items-center gap-2">
+                                <i class="fa-solid fa-arrows-rotate"></i> خوض اختبار فصل آخر
+                            </button>
+                            <button id="btn-show-cert" onclick="viewCertificate()" class="hidden px-6 py-3 rounded-xl font-bold text-sm bg-blue-600 hover:bg-blue-500 text-white transition duration-300 flex items-center gap-2">
+                                <i class="fa-solid fa-award"></i> عرض شهادة التقدير
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Question Review Pane -->
+            <div class="tiger-glass p-6 md:p-8 rounded-3xl shadow-xl space-y-6">
+                <h3 class="text-lg md:text-xl font-bold text-white border-b border-cyber-border pb-4 flex items-center justify-between">
+                    <span>مراجعة تفصيلية للإجابات وحلول الشيت بالكامل:</span>
+                    <span id="review-score-stats" class="text-xs text-gray-400">صح / خطأ</span>
+                </h3>
+                
+                <div class="space-y-4 max-h-[500px] overflow-y-auto pr-2" id="results-review-list">
+                    <!-- Dynamic review items added here -->
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ================= CERTIFICATE STATE / MODAL ================= -->
+        <section id="state-certificate" class="hidden space-y-8 animate-fadeIn">
+            
+            <div class="flex items-center justify-between">
+                <button onclick="backToResults()" class="px-4 py-2 bg-cyber-dark hover:bg-cyber-card border border-cyber-border rounded-xl text-sm font-bold transition duration-300 text-gray-300">
+                    <i class="fa-solid fa-chevron-right"></i> العودة للنتائج
+                </button>
+                <button onclick="printCertificate()" class="px-5 py-2.5 bg-tiger-500 hover:bg-tiger-400 text-black font-bold rounded-xl text-sm transition duration-300 flex items-center gap-2">
+                    <i class="fa-solid fa-print"></i> طباعة وتنزيل الشهادة
+                </button>
+            </div>
+
+            <!-- Beautiful printable custom SVG certificate frame -->
+            <div class="w-full flex justify-center py-4 overflow-x-auto">
+                <div id="printable-certificate" class="w-[842px] h-[595px] relative shrink-0 bg-slate-950 p-6 shadow-2xl rounded-2xl border-4 border-amber-500 flex flex-col justify-between" style="background-image: radial-gradient(#1e1b12 1.5px, transparent 1.5px); background-size: 24px 24px;">
+                    
+                    <!-- Decorative corner designs -->
+                    <div class="absolute top-0 right-0 w-24 h-24 border-t-8 border-r-8 border-amber-500 m-4 rounded-tr-lg"></div>
+                    <div class="absolute top-0 left-0 w-24 h-24 border-t-8 border-l-8 border-amber-500 m-4 rounded-tl-lg"></div>
+                    <div class="absolute bottom-0 right-0 w-24 h-24 border-b-8 border-r-8 border-amber-500 m-4 rounded-br-lg"></div>
+                    <div class="absolute bottom-0 left-0 w-24 h-24 border-b-8 border-l-8 border-amber-500 m-4 rounded-bl-lg"></div>
+
+                    <!-- Header logo & title of cert -->
+                    <div class="flex items-center justify-between border-b-2 border-amber-500/40 pb-4 z-10 mx-6">
+                        <div class="flex items-center gap-3">
+                            <span class="text-4xl text-amber-500"><i class="fa-solid fa-award"></i></span>
+                            <div class="text-right">
+                                <span class="text-xl font-black text-amber-500 block">بوابة النَّمِر </span>
+                                <span class="text-[9px] text-gray-400 block tracking-widest font-mono">TIGER MECHANICAL ACADEMY</span>
+                            </div>
+                        </div>
+                        <div class="text-left font-mono text-[9px] text-gray-400">
+                            ID: <span id="cert-serial">TGR-903-51</span> <br>
+                            DATE: <span id="cert-date">12-06-2026</span>
+                        </div>
+                    </div>
+
+                    <!-- Inner body content -->
+                    <div class="text-center space-y-4 my-auto px-10 z-10">
+                        <h2 class="text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-amber-200">شهادة تقدير وتفوّق</h2>
+                        
+                        <p class="text-gray-400 text-sm leading-relaxed">
+                            تتقدم إدارة منصة النمر التعليمية وبأقصى درجات الفخر والاعتزاز بمنح هذه الشهادة المتميزة إلى المهندس البطل:
+                        </p>
+
+                        <!-- Dynamic Name Holder -->
+                        <div class="py-2.5 px-6 border-b border-amber-500/30 max-w-xl mx-auto">
+                            <span id="cert-student-name" class="text-3xl font-extrabold text-white">مسلم ابراهيم </span>
+                        </div>
+
+                        <p class="text-gray-300 text-xs leading-relaxed max-w-2xl mx-auto">
+                            وذلك لاجتيازه بنجاح وتفوق منقطع النظير الامتحان النهائي الشامل لمادة <span class="text-amber-400 font-bold">التحليل الكينماتيكي وتخليق الميكانيزمات (Kinematics Analysis)</span> وتحقيقه العلامة الكاملة بنسبة تفوق كبرى ومثابرة واعية.
+                        </p>
+
+                        <!-- Grade representation -->
+                        <div class="inline-flex items-center gap-6 bg-amber-500/10 border border-amber-500/30 px-6 py-2 rounded-xl text-xs font-bold text-amber-400">
+                            <span>الدرجة: <span id="cert-score">100/100</span></span>
+                            <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                            <span>التقدير: <span id="cert-grade">ممتاز مع مرتبة الشرف</span></span>
+                        </div>
+                    </div>
+
+                    <!-- Footer of certificate containing signatures of Muslim & Dr. Ahmed -->
+                    <div class="grid grid-cols-2 gap-8 border-t border-amber-500/40 pt-4 mx-6 z-10 text-xs">
+                        
+                        <!-- muslim Ibrahim signature block -->
+                        <div class="text-right flex flex-col justify-end">
+                            <span class="text-gray-400 block">تصميم وبرمجة النظام التفاعلي:</span>
+                            <span class="text-white font-black block mt-1">المهندس مسلم ابراهيم</span>
+                            <span class="font-serif italic text-amber-500/80 mt-1 block select-none">Muslim Ibrahim _✍️</span>
+                        </div>
+
+                        <!-- Dr. Ahmed Said signature block -->
+                        <div class="text-left flex flex-col justify-end items-end">
+                            <span class="text-gray-400 block">أستاذ المادة والمشرف العام:</span>
+                            <span class="text-white font-black block mt-1">أ.د. أحمد سعيد</span>
+                            <span class="font-serif italic text-blue-400/80 mt-1 block select-none">Prof. Ahmed Said _🖋️</span>
+                        </div>
+
+                    </div>
+
+                    <!-- Background watermark tiger -->
+                    <div class="absolute inset-0 flex items-center justify-center opacity-5 pointer-events-none">
+                        <i class="fa-solid fa-shield-cat text-[320px] text-amber-500"></i>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer credits -->
+    <footer class="mt-auto border-t border-cyber-border bg-cyber-dark/85 py-6">
+        <div class="max-w-7xl mx-auto px-4 text-center space-y-2 text-xs">
+            <p class="text-gray-400 leading-relaxed">
+                جميع الحقوق محفوظة لمنصة <span class="text-tiger-400 font-bold">النمر</span> التعليمية © ٢٠٢٦م
+            </p>
+            <p class="text-gray-500">
+                مطور النظام والواجهات: <span class="text-amber-500 font-semibold">م. مسلم ابراهيم</span> | بمتابعة فنية علمية من: <span class="text-blue-400 font-semibold">أ.د. أحمد سعيد</span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Embedded Quiz Database JavaScript Object -->
+    <script>
+        // Database of 100 questions from the sheet
+        const QUIZ_DATABASE = [
+            // Chapter 1
+            { id: 1, chapter: 1, text: "What is the primary focus of kinematics?", options: ["Forces causing motion", "Motion geometry without considering forces", "Energy analysis of moving bodies", "Material properties under motion"], answer: "b", hint: "Kinematics explores how things move (position, velocity, acceleration) neglecting the forces/torques causing that motion." },
+            { id: 2, chapter: 1, text: "Which of the following is NOT one of the four fundamental kinematic parameters?", options: ["Position", "Velocity", "Force", "Acceleration"], answer: "c", hint: "Force is studied under kinetics/dynamics, not pure geometry of motion." },
+            { id: 3, chapter: 1, text: "The mathematical definition of velocity is:", options: ["v = dr / dt", "v = d²r / dt²", "v = dt / dr", "v = r × t"], answer: "a", diagramType: "vector", hint: "Velocity is the first derivative of position with respect to time." },
+            { id: 4, chapter: 1, text: "Acceleration is defined as:", options: ["Rate of position change", "Rate of velocity change", "Rate of time change", "Rate of displacement change"], answer: "b", hint: "Acceleration is velocity change per unit of time (dv/dt)." },
+            { id: 5, chapter: 1, text: "Which traditional kinematic analysis method is time-consuming and has limited accuracy?", options: ["Analytical methods", "Computer-aided methods", "Graphical methods", "Numerical methods"], answer: "c", hint: "Drawing vectors with rulers and protractors on physical draft sheets has low accuracy." },
+            { id: 6, chapter: 1, text: "What is a major advantage of computer-aided kinematics over traditional methods?", options: ["Lower computational requirements", "Rapid iteration through design alternatives", "Simpler mathematical equations", "No need for CAD software"], answer: "b", hint: "Computers can instantly re-evaluate configurations when you change dimensions." },
+            { id: 7, chapter: 1, text: "In SolidWorks Motion Study, which type provides full kinematic and dynamic simulation?", options: ["Animation", "Basic Motion", "Motion Analysis", "Quick Motion"], answer: "c", hint: "Motion Analysis is the powerful module that calculates precise physics, friction, forces, and constraints." },
+            { id: 8, chapter: 1, text: "Which SolidWorks Motion Study type is fastest but has no physics calculation?", options: ["Animation", "Basic Motion", "Motion Analysis", "Dynamic Study"], answer: "a", hint: "Animation just transitions from keyframe to keyframe without any physical equations." },
+            { id: 9, chapter: 1, text: "What is the typical precision of computer-aided kinematic analysis?", options: ["16-bit floating point", "32-bit floating point", "64-bit floating point", "128-bit floating point"], answer: "c", hint: "Double precision (64-bit floating point) is the standard in engineering numerical calculations." },
+            { id: 10, chapter: 1, text: "Which industry application uses kinematic analysis for ride quality and engine efficiency?", options: ["Robotics", "Aerospace", "Automotive", "Biomedical"], answer: "c", hint: "Ride quality is governed by suspension linkage kinematics in passenger vehicles." },
+            { id: 11, chapter: 1, text: "In automotive suspension design, kinematic analysis helps control:", options: ["Engine temperature", "Camber angle during wheel travel", "Fuel consumption", "Exhaust emissions"], answer: "b", hint: "Camber change is directly controlled by the geometric lengths of the double-wishbone links." },
+            { id: 12, chapter: 1, text: "The first step in the kinematic analysis process is:", options: ["Geometric modeling", "Constraint definition", "Problem definition", "Simulation execution"], answer: "c", hint: "Before modeling anything, you must define the problem you are attempting to solve." },
+            { id: 13, chapter: 1, text: "Which of the following is NOT a key SolidWorks capability for kinematic analysis?", options: ["Native CAD integration", "Parametric design", "Manual calculations only", "Comprehensive output measures"], answer: "c", hint: "SolidWorks automates complex systems, hence it doesn't limit you to manual calculations." },
+            { id: 14, chapter: 1, text: "Robotics applications of kinematic analysis include:", options: ["Suspension design", "Arm trajectory planning", "Engine mechanisms", "Landing gear deployment"], answer: "b", hint: "Arm trajectory planning uses forward/inverse kinematics to command the tool coordinate." },
+            { id: 15, chapter: 1, text: "What does kinematics study?", options: ["Forces and torques", "Energy and power", "Position, velocity, and acceleration", "Material stress and strain"], answer: "c", hint: "Pure parameters of motion geometry, ignoring structural stress or driving energy." },
+
+            // Chapter 2
+            { id: 16, chapter: 2, text: "How many degrees of freedom does a rigid body have in 3D space?", options: ["3", "4", "5", "6"], answer: "d", diagramType: "coord3D", hint: "A body in 3D has 3 translations (X, Y, Z) and 3 rotations about those axes." },
+            { id: 17, chapter: 2, text: "In a 2D plane, a rigid body has how many degrees of freedom?", options: ["1", "2", "3", "6"], answer: "c", diagramType: "coord2D", hint: "A planar body has 2 translations (X, Y) and 1 rotation perpendicular to the plane." },
+            { id: 18, chapter: 2, text: "The 3 DOF in a 2D plane consist of:", options: ["3 translations", "3 rotations", "2 translations and 1 rotation", "1 translation and 2 rotations"], answer: "c", diagramType: "coord2D", hint: "Movement along X, movement along Y, and rotation around Z." },
+            { id: 19, chapter: 2, text: "If DOF = 0, the system is classified as:", options: ["A mechanism", "A structure", "A robotic system", "An overconstrained system"], answer: "b", hint: "A system with zero mobility cannot move; it behaves as a static structure/truss." },
+            { id: 20, chapter: 2, text: "A mechanism with DOF = 1 requires:", options: ["No inputs", "Single input", "Two coordinated inputs", "Multiple inputs"], answer: "b", hint: "Each degree of freedom requires one independent actuator (motor/linear driver) to control state." },
+            { id: 21, chapter: 2, text: "What does Gruebler's equation calculate?", options: ["Velocity of mechanisms", "Degrees of freedom (mobility)", "Acceleration of links", "Force requirements"], answer: "b", hint: "Gruebler's formula predicts the final mobility based on links, joints, and joint-freedoms." },
+            { id: 22, chapter: 2, text: "For planar mechanisms, Gruebler's equation is:", options: ["DOF = 6(n-1) - 2j1 - j2", "DOF = 3(n-1) - 2j1 - j2", "DOF = 3n - 2j1 - j2", "DOF = 6n - 2j - j2"], answer: "b", hint: "In a plane, ground reduces links to n-1. 1-DOF joints remove 2 constraints, 2-DOF joints remove 1." },
+            { id: 23, chapter: 2, text: "In Gruebler's equation, 'n' represents:", options: ["Number of joints", "Number of degrees of freedom", "Number of links (including ground)", "Number of inputs"], answer: "c", hint: "The total number of rigid bodies, where ground is counted as 1." },
+            { id: 24, chapter: 2, text: "In Gruebler's equation, j1 represents:", options: ["Number of 2-DOF joints", "Number of 1-DOF joints", "Number of ground links", "Number of moving links"], answer: "b", hint: "j1 represents joints with 1 degree of freedom (which enforce 2 physical constraints)." },
+            { id: 25, chapter: 2, text: "A four-bar linkage has how many links?", options: ["3", "4", "5", "6"], answer: "b", diagramType: "fourbar", hint: "The name says it all: Crank, Coupler, Rocker, plus the Ground Frame." },
+            { id: 26, chapter: 2, text: "For a four-bar linkage with 4 revolute joints, the DOF is:", options: ["0", "1", "2", "3"], answer: "b", diagramType: "fourbar", hint: "Using Gruebler: 3(4-1) - 2(4) - 0 = 9 - 8 = 1." },
+            { id: 27, chapter: 2, text: "A slider-crank mechanism typically has:", options: ["0 DOF", "1 DOF", "2 DOF", "3 DOF"], answer: "b", diagramType: "slidercrank", hint: "Crank, rod, slider block, ground. 3(4-1) - 2(4) = 1. Used in single piston engines." },
+            { id: 28, chapter: 2, text: "If Gruebler's equation gives DOF < 0, the mechanism is:", options: ["Underconstrained", "Properly constrained", "Overconstrained", "Unconstrained"], answer: "c", hint: "Negative degrees of freedom signify redundant structural members or lockups." },
+            { id: 29, chapter: 2, text: "A revolute joint removes how many degrees of freedom?", options: ["1", "2", "3", "4"], answer: "b", diagramType: "revolute", hint: "In a 2D plane, a hinge stops movement in X and Y, allowing only rotation." },
+            { id: 30, chapter: 2, text: "A prismatic joint allows:", options: ["Rotation only", "Translation only", "Both rotation and translation", "No motion"], answer: "b", diagramType: "prismatic", hint: "It acts as a sliding slot, allowing only 1 translational motion." },
+            { id: 31, chapter: 2, text: "Which joint type is commonly found in a door hinge?", options: ["Prismatic", "Spherical", "Revolute", "Cylindrical"], answer: "c", diagramType: "revolute", hint: "A door hinge permits only rotation around a single pivot axis." },
+            { id: 32, chapter: 2, text: "A spherical joint (ball joint) has how many DOF?", options: ["1", "2", "3", "6"], answer: "c", diagramType: "spherical", hint: "A ball joint allows rotation around all three axes (roll, pitch, yaw) but zero translation." },
+            { id: 33, chapter: 2, text: "In SolidWorks, which mate is used for a revolute joint?", options: ["Coincident only", "Concentric + Coincident", "Parallel only", "Perpendicular only"], answer: "b", diagramType: "revolute", hint: "Concentric aligns the rotation axes, Coincident fixes sliding along that axis." },
+            { id: 34, chapter: 2, text: "A cam-follower mechanism is an example of:", options: ["Lower pair", "Higher pair", "Fixed joint", "Rigid connection"], answer: "b", diagramType: "cam", hint: "Higher pairs exhibit point or line contact rather than surface contact." },
+            { id: 35, chapter: 2, text: "Gear mesh contact is classified as:", options: ["Surface contact (lower pair)", "Point contact (higher pair)", "Line contact (higher pair)", "No contact"], answer: "c", diagramType: "gears", hint: "The teeth contact along a moving line, which constitutes a 2-DOF higher pair constraint." },
+            { id: 36, chapter: 2, text: "Which SolidWorks tool helps identify over-defined or conflicting mates?", options: ["Move Component", "MateXpert", "Motion Analysis", "Measure Tool"], answer: "b", hint: "MateXpert is the diagnostic tool built to solve mate conflict errors." },
+            { id: 37, chapter: 2, text: "The Move Component tool in SolidWorks is used to:", options: ["Delete components", "Test which motions are possible", "Add new mates", "Calculate DOF"], answer: "b", hint: "It allows dragging parts in the UI to see how links articulate in space." },
+            { id: 38, chapter: 2, text: "A robotic arm typically requires:", options: ["DOF = 0", "DOF = 1", "DOF = 2", "DOF >= 3"], answer: "d", hint: "A physical robot workspace needs multiple coordinate controllers to reach target vectors." },
+            { id: 39, chapter: 2, text: "A differential gear mechanism has:", options: ["0 DOF", "1 DOF", "2 DOF", "3 DOF"], answer: "c", diagramType: "gears", hint: "It distributes rotation between two output shafts, requiring 2 inputs/controls." },
+            { id: 40, chapter: 2, text: "Lower pairs involve:", options: ["Point contact", "Line contact", "Surface contact", "No contact"], answer: "c", hint: "Hinges, slides, and bearings keep constant surface contact over an area." },
+
+            // Chapter 3
+            { id: 41, chapter: 3, text: "Movement along a straight line is called:", options: ["Curvilinear motion", "Rotary motion", "Rectilinear motion", "Random motion"], answer: "c", hint: "Recti-linear stands for straight path translation." },
+            { id: 42, chapter: 3, text: "A pendulum swing is an example of:", options: ["Rectilinear motion", "Curvilinear motion", "Pure translation", "Linear motion"], answer: "b", diagramType: "pendulum", hint: "The weight traces a curved, circular arc path." },
+            { id: 43, chapter: 3, text: "Motor shaft rotation is an example of:", options: ["Rectilinear motion", "Curvilinear motion", "Rotary motion", "Translational motion"], answer: "c", hint: "Symmetrical spin about a fixed rotational centerline." },
+            { id: 44, chapter: 3, text: "An unconstrained body in 3D space has:", options: ["1 DOF", "3 DOF", "6 DOF", "0 DOF"], answer: "c", hint: "6 DOF total (3 translational coordinates, 3 rotational coordinates)." },
+            { id: 45, chapter: 3, text: "A four-bar linkage is an example of:", options: ["Unconstrained motion", "Partially constrained motion", "Completely constrained motion", "Free motion"], answer: "b", diagramType: "fourbar", hint: "It limits the coupler to specialized circular/irregular loci, keeping kinematics bound but active." },
+            { id: 46, chapter: 3, text: "A bridge truss is an example of:", options: ["Mechanism with 1 DOF", "Completely constrained structure", "Partially constrained system", "Unconstrained body"], answer: "b", hint: "Trusses must remain completely stationary to support safety loads safely." },
+            { id: 47, chapter: 3, text: "Cyclic motion is characterized by:", options: ["Single-shot movement", "Repeating pattern over time", "Unpredictable variation", "Random movement"], answer: "b", hint: "Cycle means it repeats identical configurations in a loop." },
+            { id: 48, chapter: 3, text: "Which of the following is an example of non-cyclic motion?", options: ["Engine crankshaft", "Pendulum", "Landing gear deployment", "Rotating machinery"], answer: "c", hint: "Landing gear only deploys once per flight phase, not repeating continuously." },
+            { id: 49, chapter: 3, text: "Holonomic constraints can be expressed as equations involving:", options: ["Velocities only", "Accelerations only", "Position coordinates (and possibly time)", "Forces only"], answer: "c", hint: "Holonomic constraints do not contain non-integrable velocity terms; they only constrain positions." },
+            { id: 50, chapter: 3, text: "Non-holonomic constraints involve:", options: ["Position only", "Time only", "Velocities", "Accelerations only"], answer: "c", hint: "These constraints involve velocity terms that cannot be directly integrated back to positions." },
+            { id: 51, chapter: 3, text: "Rolling without slipping is an example of:", options: ["Holonomic constraint", "Non-holonomic constraint", "Scleronomic constraint", "No constraint"], answer: "b", diagramType: "rolling", hint: "Rolling requires matching linear/angular velocities, which forms non-integrable constraints." },
+            { id: 52, chapter: 3, text: "The constraint equation for rolling without slipping is:", options: ["v = r / ω", "v = rω", "v = ω / r", "v = r + ω"], answer: "b", diagramType: "rolling", hint: "Linear velocity equals the radius times rotation velocity." },
+            { id: 53, chapter: 3, text: "Scleronomic constraints are:", options: ["Dependent on time", "Independent of time", "Dependent on velocity", "Dependent on acceleration"], answer: "b", hint: "Sclero- stands for rigid/fixed; time (t) does not explicitly appear in the constraints." },
+            { id: 54, chapter: 3, text: "Rheonomic constraints are:", options: ["Independent of time", "Explicitly dependent on time", "Independent of position", "Constant constraints"], answer: "b", hint: "Rheo- means flowing; the constraint equations change explicitly with time." },
+            { id: 55, chapter: 3, text: "A fixed-length pendulum is an example of:", options: ["Rheonomic constraint", "Scleronomic constraint", "Non-holonomic constraint", "No constraint"], answer: "b", diagramType: "pendulum", hint: "The length is constant, and there is no explicit temporal dependency." },
+            { id: 56, chapter: 3, text: "A pendulum with a shortening string is an example of:", options: ["Scleronomic constraint", "Rheonomic constraint", "Holonomic constraint only", "No constraint"], answer: "b", diagramType: "pendulum", hint: "Since length depends on time l(t), it's a rheonomic system." },
+            { id: 57, chapter: 3, text: "The mathematical condition for scleronomic constraints is:", options: ["∂f / ∂t ≠ 0", "∂f / ∂t = 0", "dt / dx = 0", "∂f / ∂v = 0"], answer: "b", hint: "The partial derivative of the constraint function with respect to time must equal zero." },
+            { id: 58, chapter: 3, text: "Scleronomic constraints preserve:", options: ["Kinetic energy only", "Potential energy only", "Mechanical energy in conservative systems", "No energy"], answer: "c", hint: "Since time doesn't drive work, energy is preserved dynamically in conservative setups." },
+            { id: 59, chapter: 3, text: "A revolute joint has how many DOF?", options: ["0", "1", "2", "3"], answer: "b", diagramType: "revolute", hint: "A hinge allows exactly 1 rotation parameter." },
+            { id: 60, chapter: 3, text: "The DOF of a revolute joint is:", options: ["Translation along axis", "Rotation about joint axis", "Both translation and rotation", "No motion"], answer: "b", diagramType: "revolute", hint: "Simple angular displacement only." },
+            { id: 61, chapter: 3, text: "A prismatic joint removes how many DOF?", options: ["2", "3", "4", "5"], answer: "d", diagramType: "prismatic", hint: "In 3D, a slider blocks 3 rotations and 2 translations, removing 5 out of 6 DOFs." },
+            { id: 62, chapter: 3, text: "A cylindrical joint allows:", options: ["Rotation only", "Translation only", "Rotation and translation about the same axis", "No motion"], answer: "c", hint: "Think of a piston shaft: it can rotate and slide along its axis simultaneously." },
+            { id: 63, chapter: 3, text: "How many DOF does a cylindrical joint have?", options: ["1", "2", "3", "4"], answer: "b", hint: "Allows 2 motions: 1 axial translation and 1 axial rotation." },
+            { id: 64, chapter: 3, text: "A spherical joint allows:", options: ["1 rotation", "2 rotations", "3 rotations about perpendicular axes", "Translation only"], answer: "c", diagramType: "spherical", hint: "Permits complete spatial rotation (roll, pitch, yaw) around the ball center." },
+            { id: 65, chapter: 3, text: "In SolidWorks, which mate is used for a prismatic joint?", options: ["Concentric", "Coincident (aligned)", "Spherical", "Gear mate"], answer: "b", diagramType: "prismatic", hint: "Aligning flat surfaces with coincident mates restricts turning, permitting sliding." },
+            { id: 66, chapter: 3, text: "What is the first rule of constraint synthesis in SolidWorks?", options: ["Sequential mating", "Minimal constraint", "Grounding (fix one component)", "Verification"], answer: "c", hint: "Without fixing one body as the reference frame (ground), assembly motions remain floating." },
+            { id: 67, chapter: 3, text: "The minimal constraint principle states:", options: ["Use maximum number of mates", "Use minimum number of mates needed", "Use no mates", "Use only concentric mates"], answer: "b", hint: "Over-mating causes mathematical overconstraint, making equations unsolvable." },
+            { id: 68, chapter: 3, text: "Over-constraining in SolidWorks causes:", options: ["Faster simulation", "Red mate errors and 'Cannot solve' warnings", "More accurate results", "Better visualization"], answer: "b", hint: "Conflicting mates cause the solver to error out with red notifications." },
+            { id: 69, chapter: 3, text: "Under-constraining causes:", options: ["Mechanism to lock up", "Components to drift or rotate unexpectedly", "Faster computation", "More accurate results"], answer: "b", hint: "Unbounded components float around because they lack defined kinematic guides." },
+            { id: 70, chapter: 3, text: "Physical constraints in SolidWorks Motion are:", options: ["Mathematical idealizations", "Based on actual contact between bodies", "Faster to compute", "Easier to control"], answer: "b", hint: "Computed using active collision contact mesh calculations." },
+            { id: 71, chapter: 3, text: "Virtual constraints include:", options: ["3D Contact", "Bumpers", "Motors and prescribed paths", "Physical stops"], answer: "c", hint: "Motors or analytical spline path definitions model constraints theoretically without calculating actual physical impact." },
+            { id: 72, chapter: 3, text: "For kinematic analysis, which constraints are preferred?", options: ["Physical constraints", "Virtual constraints", "No constraints", "Both equally"], answer: "b", hint: "Virtual mates solve much faster and more reliably than calculating persistent contacts." },
+            { id: 73, chapter: 3, text: "Physical constraints are computationally:", options: ["Efficient", "Intensive", "Instant", "Negligible"], answer: "b", hint: "Calculating mesh-to-mesh contact geometry at every time step is highly CPU intensive." },
+
+            // Chapter 4
+            { id: 74, chapter: 4, text: "The primary purpose of kinematic diagrams is to:", options: ["Show detailed 3D geometry", "Emphasize geometric relationships between links and joints", "Display material properties", "Show manufacturing details"], answer: "b", hint: "These schematics replace structural bulk with skeleton representations to reveal kinematics." },
+            { id: 75, chapter: 4, text: "In kinematic diagrams, links are represented as:", options: ["Complex 3D shapes", "Straight lines or simple polygons", "Circles only", "Curved surfaces"], answer: "b", hint: "Simplified skeleton bones represent rigid links." },
+            { id: 76, chapter: 4, text: "Revolute joints in kinematic diagrams are shown as:", options: ["Small rectangles", "Small circles at intersections", "Triangles", "Squares"], answer: "b", diagramType: "revolute", hint: "A tiny circle represents the rotational pin joint." },
+            { id: 77, chapter: 4, text: "Prismatic joints in kinematic diagrams are shown as:", options: ["Small circles", "Small rectangles on lines", "Triangles", "Arrows"], answer: "b", diagramType: "prismatic", hint: "A sliding sleeve is drawn as a slider block/rectangle." },
+            { id: 78, chapter: 4, text: "Ground in kinematic diagrams is indicated by:", options: ["Solid line", "Dashed line", "Hatched pattern or labeled G", "No special marking"], answer: "c", hint: "Hatched parallel lines show a rigid, anchored frame." },
+            { id: 79, chapter: 4, text: "When drawing kinematic diagrams, links should be:", options: ["Randomly sized", "To scale or clearly labeled with dimensions", "All the same length", "Ignored"], answer: "b", hint: "Incorrect proportions distort kinematics and motion paths." },
+            { id: 80, chapter: 4, text: "In kinematic diagrams, links should be numbered:", options: ["Randomly", "Starting with ground as link 1", "Starting with the longest link", "Not numbered"], answer: "b", hint: "Standard convention reserves link index '1' for the stationary base frame." },
+            { id: 81, chapter: 4, text: "Joints in kinematic diagrams are typically labeled with:", options: ["Numbers", "Letters (A, B, C...)", "Symbols", "Colors"], answer: "b", hint: "We index links with numbers and nodes/joints with capital letters (A, B, C...)." },
+            { id: 82, chapter: 4, text: "A slider-crank mechanism has how many links?", options: ["3", "4", "5", "6"], answer: "b", diagramType: "slidercrank", hint: "Standard configuration: 1-Crank, 2-Connecting rod, 3-Piston, 4-Ground guide." },
+            { id: 83, chapter: 4, text: "In a slider-crank mechanism, the slider is:", options: ["Link 1 (ground)", "A rotating link", "A translating link", "A fixed link"], answer: "c", diagramType: "slidercrank", hint: "The piston is guided to translate linearly inside the block cylinder." },
+            { id: 84, chapter: 4, text: "The skeleton sketch technique in SolidWorks is used for:", options: ["Detailed 3D modeling only", "Rapid mechanism synthesis and optimization", "Rendering only", "Animation only"], answer: "b", hint: "Allows you to test link motion paths in 2D sketching before detailing solid geometry." },
+            { id: 85, chapter: 4, text: "One advantage of the skeleton sketch technique is:", options: ["Slower iteration", "Rapid iteration with instant link length changes", "No parametric control", "Complex 3D geometry first"], answer: "b", hint: "Changing a sketch line instantly recalculates the entire linked kinematic structure." },
+            { id: 86, chapter: 4, text: "In the skeleton sketch technique, the 2D layout:", options: ["Is unnecessary", "Shows kinematic relationships before 3D geometry", "Replaces 3D modeling", "Is only for visualization"], answer: "b", hint: "Establishes mechanical kinematics before dedicating effort to 3D details." },
+            { id: 87, chapter: 4, text: "Geometric verification includes:", options: ["Checking motion smoothness", "Measuring link lengths and comparing to specifications", "Calculating DOF", "Running full simulation"], answer: "b", hint: "Measuring dimensions directly to confirm compliance with kinematics." },
+            { id: 88, chapter: 4, text: "Kinematic verification includes:", options: ["Checking color schemes", "Calculating theoretical DOF and comparing to actual behavior", "Measuring weight", "Checking material properties"], answer: "b", hint: "Confirms if mobility matches designed degrees of freedom." },
+            { id: 89, chapter: 4, text: "Motion validation includes:", options: ["Applying simple motion and verifying output", "Checking link colors", "Measuring temperature", "Calculating cost"], answer: "a", hint: "Running a driver to trace outputs against predicted values." },
+            { id: 90, chapter: 4, text: "Toggle positions in a mechanism are positions where:", options: ["The mechanism moves fastest", "The mechanism locks or changes direction", "The mechanism has maximum DOF", "The mechanism is most efficient"], answer: "b", hint: "Also known as dead centers, where links align collinearly and driver transmission angle peaks/locks." },
+
+            // Comprehensive Questions
+            { id: 91, chapter: 5, text: "Calculate the DOF for a mechanism with n=6, j1=7, j2=0.", options: ["0", "1", "2", "3"], answer: "b", hint: "Using Gruebler's: DOF = 3(6-1) - 2(7) - 0 = 15 - 14 = 1." },
+            { id: 92, chapter: 5, text: "Calculate the DOF for a mechanism with n=5, j1=6, j2=1.", options: ["0", "1", "2", "-1"], answer: "a", hint: "DOF = 3(5-1) - 2(6) - 1 = 12 - 12 - 1 = -1. Note: Result is mathematically -1, but in systems classified as overconstrained static trusses, the net operational mobility is 0." },
+            { id: 93, chapter: 5, text: "A mechanism with DOF = 2 requires:", options: ["No inputs", "One input", "Two coordinated inputs", "Three inputs"], answer: "c", hint: "Needs two independent motors to drive the end positions uniquely." },
+            { id: 94, chapter: 5, text: "Which joint type is used in hydraulic cylinders?", options: ["Revolute", "Prismatic", "Spherical", "Planar"], answer: "b", diagramType: "prismatic", hint: "The piston sliding out of the casing is a standard translation (Prismatic) pair." },
+            { id: 95, chapter: 5, text: "The Stewart platform typically has:", options: ["1 DOF", "3 DOF", "6 DOF", "12 DOF"], answer: "c", hint: "A parallel kinematic platform with 6 legs, allowing full spatial 3D control." },
+            { id: 96, chapter: 5, text: "A Geneva drive mechanism typically has:", options: ["Continuous rotation", "Intermittent motion", "Linear motion", "No motion"], answer: "b", diagramType: "gears", hint: "Transforms steady rotation into fractional indexing turns." },
+            { id: 97, chapter: 5, text: "In SolidWorks, to prevent all rotations while allowing translation, use:", options: ["Revolute joint", "Prismatic joint", "Spherical joint", "Cylindrical joint"], answer: "b", diagramType: "prismatic", hint: "Prismatic mates block rolling, facilitating only axial sliding paths." },
+            { id: 98, chapter: 5, text: "The Scotch yoke mechanism converts:", options: ["Linear to linear motion", "Rotary to linear motion", "Linear to rotary motion", "Rotary to rotary motion"], answer: "b", diagramType: "slidercrank", hint: "Rotary pin turning inside a slot guides a slider block into pure harmonic translation." },
+            { id: 99, chapter: 5, text: "A robotic wrist typically uses:", options: ["Prismatic joints", "Spherical or revolute joints", "Only prismatic joints", "No joints"], answer: "b", diagramType: "spherical", hint: "Needs pitch, yaw, roll configurations to orient end effectors." },
+            { id: 100, chapter: 5, text: "For a 6-DOF industrial robot, the end-effector can reach:", options: ["Any position only", "Any orientation only", "Any position and orientation in 3D space", "Limited positions"], answer: "c", hint: "With 6 axes, it can target any X, Y, Z point and match any desired approach vector orientation." }
+        ];
+
+        // Chapters configuration meta
+        const CHAPTER_CONFIG = {
+            1: { title: "Chapter 1: Introduction to Kinematics", start: 1, end: 15 },
+            2: { title: "Chapter 2: Degrees of Freedom & Mobility", start: 16, end: 40 },
+            3: { title: "Chapter 3: Types of Motion & Constraints", start: 41, end: 73 },
+            4: { title: "Chapter 4: Kinematic Diagrams", start: 74, end: 90 },
+            5: { title: "Comprehensive/Advanced Kinematics", start: 91, end: 100 }
+        };
+
+        // State variables
+        let activeChapter = 1;
+        let activeQuestions = [];
+        let currentQuestionIdx = 0; 
+        let userAnswers = {}; 
+        let timerSecondsLeft = 600; 
+        let timerInterval = null;
+        let synthesizedAudioContext = null;
+
+        // UI state nodes
+        const landingSec = document.getElementById("state-landing");
+        const quizSec = document.getElementById("state-quiz");
+        const resultsSec = document.getElementById("state-results");
+        const certificateSec = document.getElementById("state-certificate");
+
+        // Live mechanical simulator animation setups
+        let simCanvas = document.getElementById("mechanical-simulator");
+        let simCtx = simCanvas.getContext("2d");
+        let sideCanvas = document.getElementById("quiz-side-simulator");
+        let sideCtx = sideCanvas ? sideCanvas.getContext("2d") : null;
+        let simAngle = 0;
+
+        function resizeCanvases() {
+            simCanvas.width = simCanvas.parentElement.clientWidth * window.devicePixelRatio;
+            simCanvas.height = simCanvas.parentElement.clientHeight * window.devicePixelRatio;
+            simCtx.scale(window.devicePixelRatio, window.devicePixelRatio);
+            
+            if (sideCanvas) {
+                sideCanvas.width = sideCanvas.parentElement.clientWidth * window.devicePixelRatio;
+                sideCanvas.height = sideCanvas.parentElement.clientHeight * window.devicePixelRatio;
+                sideCtx = sideCanvas.getContext("2d");
+                sideCtx.scale(window.devicePixelRatio, window.devicePixelRatio);
+            }
+        }
+
+        window.addEventListener('resize', resizeCanvases);
+
+        // Render loop for mechanisms
+        function animateSimulator() {
+            simAngle += 0.025;
+            
+            drawMechanism(simCtx, simCanvas.parentElement.clientWidth, simCanvas.parentElement.clientHeight, activeChapter % 2 === 0 ? "slider" : "fourbar");
+            
+            if (sideCanvas && sideCtx) {
+                drawMechanism(sideCtx, sideCanvas.parentElement.clientWidth, sideCanvas.parentElement.clientHeight, activeChapter === 3 ? "cam" : "fourbar");
+            }
+
+            requestAnimationFrame(animateSimulator);
+        }
+
+        // Draw mechanical linkage diagrams
+        function drawMechanism(ctx, w, h, type) {
+            ctx.clearRect(0, 0, w, h);
+            ctx.strokeStyle = '#f59e0b';
+            ctx.fillStyle = '#f59e0b';
+            ctx.lineWidth = 4;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            const cx = w / 2;
+            const cy = h / 2 + 10;
+
+            if (type === "fourbar") {
+                const g1x = cx - 50; const g1y = cy + 20;
+                const g2x = cx + 60; const g2y = cy + 20;
+                const r1 = 30;
+                const c1x = g1x + r1 * Math.cos(simAngle);
+                const c1y = g1y + r1 * Math.sin(simAngle);
+                const r2 = 45;
+                const c2x = g2x + r2 * Math.cos(Math.PI + 0.5 * Math.sin(simAngle * 1.5));
+                const c2y = g2y + r2 * Math.sin(Math.PI + 0.5 * Math.sin(simAngle * 1.5));
+
+                ctx.beginPath();
+                ctx.strokeStyle = '#1f2438';
+                ctx.lineWidth = 6;
+                ctx.moveTo(g1x - 15, g1y);
+                ctx.lineTo(g2x + 15, g2y);
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.strokeStyle = '#f59e0b';
+                ctx.lineWidth = 4;
+                ctx.moveTo(g1x, g1y); ctx.lineTo(c1x, c1y);
+                ctx.lineTo(c2x, c2y); ctx.lineTo(g2x, g2y);
+                ctx.stroke();
+
+                ctx.fillStyle = '#ffffff';
+                const joints = [[g1x, g1y], [c1x, c1y], [c2x, c2y], [g2x, g2y]];
+                joints.forEach(j => {
+                    ctx.beginPath();
+                    ctx.arc(j[0], j[1], 5, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.strokeStyle = '#d97706';
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                });
+
+                ctx.fillStyle = '#9ca3af';
+                ctx.font = '9px Cairo';
+                ctx.fillText("Link 1 (Ground)", g1x, g1y + 15);
+                ctx.fillText("Link 2", (g1x+c1x)/2 - 15, (g1y+c1y)/2);
+                ctx.fillText("Link 3", (c1x+c2x)/2, (c1y+c2y)/2 - 10);
+                ctx.fillText("Link 4", (g2x+c2x)/2 + 10, (g2y+c2y)/2);
+
+            } else if (type === "slider") {
+                const gx = cx - 60; const gy = cy + 10;
+                const r = 25;
+                const px = gx + r * Math.cos(simAngle);
+                const py = gy + r * Math.sin(simAngle);
+                const sliderX = cx + 50 + 15 * Math.cos(simAngle);
+                const sliderY = gy;
+
+                ctx.beginPath();
+                ctx.strokeStyle = '#1f2438';
+                ctx.lineWidth = 8;
+                ctx.moveTo(cx + 20, gy - 12); ctx.lineTo(cx + 90, gy - 12);
+                ctx.moveTo(cx + 20, gy + 12); ctx.lineTo(cx + 90, gy + 12);
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.strokeStyle = '#3b82f6';
+                ctx.lineWidth = 4;
+                ctx.moveTo(gx, gy); ctx.lineTo(px, py);
+                ctx.strokeStyle = '#fbbf24';
+                ctx.moveTo(px, py); ctx.lineTo(sliderX, sliderY);
+                ctx.stroke();
+
+                ctx.fillStyle = '#222738';
+                ctx.fillRect(sliderX - 12, sliderY - 8, 24, 16);
+                ctx.strokeStyle = '#fbbf24';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(sliderX - 12, sliderY - 8, 24, 16);
+
+                ctx.fillStyle = '#ffffff';
+                const joints = [[gx, gy], [px, py], [sliderX, sliderY]];
+                joints.forEach(j => {
+                    ctx.beginPath();
+                    ctx.arc(j[0], j[1], 4, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+                });
+            } else if (type === "cam") {
+                ctx.save();
+                ctx.translate(cx, cy + 20);
+                ctx.rotate(simAngle);
+                ctx.beginPath();
+                ctx.ellipse(0, -10, 20, 30, 0, 0, Math.PI * 2);
+                ctx.fillStyle = '#d97706';
+                ctx.fill();
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+                ctx.restore();
+
+                const folY = cy - 20 + 12 * Math.sin(simAngle);
+                ctx.beginPath();
+                ctx.strokeStyle = '#3b82f6';
+                ctx.lineWidth = 5;
+                ctx.moveTo(cx, folY);
+                ctx.lineTo(cx, cy - 60);
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.arc(cx, folY, 6, 0, Math.PI * 2);
+                ctx.fillStyle = '#ffffff';
+                ctx.fill();
+                ctx.stroke();
+            }
+        }
+
+        // Web audio synth sounds for interactive responses
+        function playChime(success) {
+            try {
+                if (!synthesizedAudioContext) {
+                    synthesizedAudioContext = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                const ctx = synthesizedAudioContext;
+                if (ctx.state === 'suspended') {
+                    ctx.resume();
+                }
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+
+                if (success) {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+                    osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.12);
+                    gain.gain.setValueAtTime(0.2, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.4);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.45);
+                } else {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(180, ctx.currentTime);
+                    osc.frequency.linearRampToValueAtTime(120, ctx.currentTime + 0.25);
+                    gain.gain.setValueAtTime(0.15, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.35);
+                }
+            } catch(e) {
+                console.log("Audio feedback error bypassed safely.");
+            }
+        }
+
+        function toggleMobileCredits() {
+            const block = document.getElementById("mobile-credits");
+            block.classList.toggle("hidden");
+        }
+
+        function initLanding() {
+            const grid = document.getElementById("chapter-selection-grid");
+            grid.innerHTML = "";
+
+            Object.keys(CHAPTER_CONFIG).forEach(key => {
+                const conf = CHAPTER_CONFIG[key];
+                const total = conf.end - conf.start + 1;
+                
+                const card = document.createElement("div");
+                card.className = `border p-4 rounded-xl cursor-pointer transition-all duration-300 relative overflow-hidden group select-none ${activeChapter === Number(key) ? 'bg-tiger-500/10 border-tiger-500' : 'bg-cyber-card border-cyber-border hover:border-tiger-500/40'}`;
+                card.onclick = () => selectChapter(key);
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs text-gray-400 font-bold">بـارت ${key}</span>
+                        <span class="w-3 h-3 rounded-full border-2 ${activeChapter === Number(key) ? 'bg-tiger-500 border-tiger-500' : 'border-gray-500'} flex items-center justify-center"></span>
+                    </div>
+                    <h3 class="font-bold text-white text-sm group-hover:text-tiger-400 transition">${conf.title}</h3>
+                    <p class="text-xs text-gray-400 mt-1">يحتوي على ${total} أسئلة كاملة</p>
+                    <div class="absolute -right-2 -bottom-2 opacity-5 text-4xl group-hover:scale-110 transition duration-300">
+                        <i class="fa-solid fa-gears"></i>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            resizeCanvases();
+        }
+
+        function selectChapter(chNum) {
+            activeChapter = Number(chNum);
+            initLanding();
+            
+            const mechanismNames = {
+                1: "Four-Bar Linkage Animation",
+                2: "Slider-Crank Mechanism",
+                3: "Cam-Follower Movement",
+                4: "Gear Mesh Rotation",
+                5: "Robotic Spatial Arm Links"
+            };
+            document.getElementById("simulated-mechanism-name").textContent = mechanismNames[activeChapter] || "Linkage";
+        }
+
+        function startTest() {
+            const nameInput = document.getElementById("student-name").value.trim();
+            if (!nameInput) {
+                // Customized stylish alert instead of native alert
+                alert("برجاء إدخال اسمك الكريم لبدء التحدي و طباعة الشهادة بنجاح!");
+                return;
+            }
+
+            const bounds = CHAPTER_CONFIG[activeChapter];
+            activeQuestions = QUIZ_DATABASE.filter(q => q.id >= bounds.start && q.id <= bounds.end);
+            currentQuestionIdx = 0;
+            
+            document.getElementById("card-total-questions").textContent = activeQuestions.length;
+            document.getElementById("active-chapter-title").textContent = bounds.title;
+            
+            buildQuestionDots();
+
+            timerSecondsLeft = 600; 
+            updateTimerDisplay();
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timerSecondsLeft--;
+                updateTimerDisplay();
+                if (timerSecondsLeft <= 0) {
+                    clearInterval(timerInterval);
+                    autoSubmitTest();
+                }
+            }, 1000);
+
+            landingSec.classList.add("hidden");
+            quizSec.classList.remove("hidden");
+            
+            renderActiveQuestion();
+        }
+
+        function updateTimerDisplay() {
+            const m = Math.floor(timerSecondsLeft / 60);
+            const s = timerSecondsLeft % 60;
+            const progress = (timerSecondsLeft / 600) * 100;
+            
+            const timerText = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+            const timeUI = document.getElementById("quiz-timer");
+            timeUI.textContent = timerText;
+            document.getElementById("quiz-timer-bar").style.width = `${progress}%`;
+
+            if (timerSecondsLeft < 120) {
+                timeUI.className = "text-2xl font-black text-red-500 font-mono tracking-wider animate-pulse";
+            } else if (timerSecondsLeft < 300) {
+                timeUI.className = "text-2xl font-black text-amber-500 font-mono tracking-wider animate-pulse";
+            } else {
+                timeUI.className = "text-2xl font-black text-emerald-400 font-mono tracking-wider animate-pulse";
+            }
+        }
+
+        function buildQuestionDots() {
+            const container = document.getElementById("question-navigator-grid");
+            container.innerHTML = "";
+
+            activeQuestions.forEach((q, idx) => {
+                const dot = document.createElement("button");
+                dot.id = `nav-dot-${idx}`;
+                dot.onclick = () => jumpToQuestion(idx);
+                dot.className = `h-9 rounded-lg font-mono text-xs font-bold transition-all duration-300 flex items-center justify-center border ${getDotStatusClass(q, idx)}`;
+                dot.textContent = q.id;
+                container.appendChild(dot);
+            });
+
+            const answeredCount = activeQuestions.filter(q => userAnswers[q.id] !== undefined).length;
+            const left = activeQuestions.length - answeredCount;
+            document.getElementById("active-chapter-badge").textContent = `باقي ${left}`;
+        }
+
+        function getDotStatusClass(q, idx) {
+            const hasAnswered = userAnswers[q.id] !== undefined;
+            if (idx === currentQuestionIdx) {
+                return "bg-tiger-500 text-black border-tiger-500";
+            }
+            if (hasAnswered) {
+                return "bg-cyber-dark text-tiger-400 border-tiger-500/40 hover:border-tiger-500";
+            }
+            return "bg-cyber-dark text-gray-500 border-cyber-border hover:border-gray-600";
+        }
+
+        function jumpToQuestion(idx) {
+            currentQuestionIdx = idx;
+            renderActiveQuestion();
+            buildQuestionDots();
+        }
+
+        function renderActiveQuestion() {
+            const question = activeQuestions[currentQuestionIdx];
+            
+            document.getElementById("card-question-index").textContent = question.id;
+            document.getElementById("card-question-text").textContent = question.text;
+
+            const container = document.getElementById("card-options-container");
+            container.innerHTML = "";
+
+            const optKeys = ["a", "b", "c", "d"];
+            question.options.forEach((opt, idx) => {
+                const key = optKeys[idx];
+                const isSelected = userAnswers[question.id] === key;
+                
+                const btn = document.createElement("button");
+                btn.className = `w-full p-4 rounded-xl border text-right transition-all duration-300 flex items-center justify-between group hover:border-tiger-500/40 relative overflow-hidden select-none ${isSelected ? 'bg-tiger-500/10 border-tiger-500' : 'bg-cyber-dark/40 border-cyber-border'}`;
+                btn.onclick = () => submitAnswer(question, key);
+
+                btn.innerHTML = `
+                    <div class="flex items-center gap-4">
+                        <span class="w-8 h-8 rounded-lg border flex items-center justify-center font-bold font-mono text-sm transition ${isSelected ? 'bg-tiger-500 text-black border-tiger-500' : 'bg-cyber-dark text-gray-400 border-cyber-border'}">${key.toUpperCase()}</span>
+                        <span class="text-sm font-semibold tracking-wide text-gray-200" dir="ltr">${opt}</span>
+                    </div>
+                    <div class="opacity-0 group-hover:opacity-100 transition duration-300">
+                        <i class="fa-solid fa-check text-tiger-500 text-xs"></i>
+                    </div>
+                `;
+                container.appendChild(btn);
+            });
+
+            document.getElementById("btn-prev-question").disabled = currentQuestionIdx === 0;
+            
+            const isLast = currentQuestionIdx === activeQuestions.length - 1;
+            const nextBtn = document.getElementById("btn-next-question");
+            if (isLast) {
+                nextBtn.innerHTML = `إنهاء وتقديم الشيت <i class="fa-solid fa-flag-checkered"></i>`;
+                nextBtn.className = "px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold transition duration-300 flex items-center gap-1.5";
+            } else {
+                nextBtn.innerHTML = `التالي <i class="fa-solid fa-arrow-left"></i>`;
+                nextBtn.className = "px-5 py-2.5 bg-tiger-500 hover:bg-tiger-400 text-black rounded-xl text-xs font-bold transition duration-300 flex items-center gap-1.5";
+            }
+
+            renderIllustrations(question);
+            document.getElementById("instant-feedback").classList.add("hidden");
+        }
+
+        function renderIllustrations(q) {
+            const container = document.getElementById("question-drawing-container");
+            const svg = document.getElementById("question-svg-illustration");
+            const caption = document.getElementById("question-svg-caption");
+
+            if (!q.diagramType) {
+                container.classList.add("hidden");
+                return;
+            }
+
+            container.classList.remove("hidden");
+            svg.innerHTML = "";
+
+            if (q.diagramType === "vector") {
+                caption.textContent = "المخطط المتجهي للسرعة v=dr/dt";
+                svg.innerHTML = `
+                    <defs>
+                        <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                          <path d="M 0 0 L 10 5 L 0 10 z" fill="#3b82f6" />
+                        </marker>
+                    </defs>
+                    <path d="M 20 100 Q 80 20 180 40" fill="none" stroke="#222738" stroke-width="3" />
+                    <line x1="80" y1="50" x2="140" y2="35" stroke="#3b82f6" stroke-width="4" marker-end="url(#arrow)" />
+                    <circle cx="80" cy="50" r="5" fill="#f59e0b" />
+                    <text x="75" y="70" fill="#9ca3af" font-size="10" font-family="Cairo">مسار الجسيم r(t)</text>
+                    <text x="145" y="30" fill="#3b82f6" font-size="10" font-family="Cairo">السرعة v</text>
+                `;
+            } else if (q.diagramType === "fourbar") {
+                caption.textContent = "الآلية المفصلية الرباعية للـ 4-Bar Linkage";
+                svg.innerHTML = `
+                    <line x1="30" y1="90" x2="170" y2="90" stroke="#1f2438" stroke-width="6" stroke-dasharray="4" />
+                    <line x1="30" y1="90" x2="60" y2="40" stroke="#f59e0b" stroke-width="4" />
+                    <line x1="60" y1="40" x2="130" y2="30" stroke="#f59e0b" stroke-width="4" />
+                    <line x1="130" y1="30" x2="170" y2="90" stroke="#3b82f6" stroke-width="4" />
+                    <circle cx="30" cy="90" r="4" fill="#fff" stroke="#f59e0b" />
+                    <circle cx="60" cy="40" r="4" fill="#fff" stroke="#f59e0b" />
+                    <circle cx="130" cy="30" r="4" fill="#fff" stroke="#f59e0b" />
+                    <circle cx="170" cy="90" r="4" fill="#fff" stroke="#f59e0b" />
+                `;
+            } else if (q.diagramType === "slidercrank") {
+                caption.textContent = "ميكانيزم المكبس وحدافة الحركة Slider-Crank";
+                svg.innerHTML = `
+                    <circle cx="50" cy="60" r="25" fill="none" stroke="#1f2438" stroke-width="2" />
+                    <line x1="50" y1="60" x2="70" y2="45" stroke="#3b82f6" stroke-width="4" />
+                    <line x1="70" y1="45" x2="140" y2="60" stroke="#f59e0b" stroke-width="3" />
+                    <rect x="130" y="50" width="25" height="20" fill="#222738" stroke="#f59e0b" stroke-width="2" />
+                    <circle cx="50" cy="60" r="4" fill="#fff" />
+                    <circle cx="70" cy="45" r="4" fill="#fff" />
+                    <circle cx="140" cy="60" r="4" fill="#fff" />
+                    <line x1="110" y1="75" x2="170" y2="75" stroke="#1f2438" stroke-width="2" />
+                `;
+            } else if (q.diagramType === "revolute") {
+                caption.textContent = "مفصلة دوارة (Revolute joint) - 1-DOF";
+                svg.innerHTML = `
+                    <rect x="40" y="50" width="50" height="20" rx="3" fill="#222738" stroke="#1f2438" stroke-width="2" />
+                    <rect x="90" y="40" width="20" height="40" rx="4" fill="#f59e0b" />
+                    <circle cx="100" cy="60" r="6" fill="#07080d" stroke="#ffffff" stroke-width="2" />
+                    <text x="45" y="85" fill="#9ca3af" font-size="9" font-family="Cairo">وصلة 1</text>
+                    <text x="115" y="85" fill="#f59e0b" font-size="9" font-family="Cairo">وصلة 2</text>
+                `;
+            } else if (q.diagramType === "prismatic") {
+                caption.textContent = "قيد حركة منزلق (Prismatic Joint) - DOF=1";
+                svg.innerHTML = `
+                    <line x1="20" y1="60" x2="180" y2="60" stroke="#1f2438" stroke-width="6" />
+                    <rect x="70" y="45" width="40" height="30" rx="4" fill="#fbbf24" stroke="#ffffff" stroke-width="2" />
+                    <path d="M 120 60 L 140 60" stroke="#fbbf24" stroke-width="3" marker-end="url(#arrow)" />
+                    <text x="75" y="35" fill="#fff" font-size="9" font-family="Cairo">Sliding Block</text>
+                `;
+            } else if (q.diagramType === "pendulum") {
+                caption.textContent = "البندول البسيط ومحور تعليق scleronomic";
+                svg.innerHTML = `
+                    <line x1="100" y1="20" x2="100" y2="80" stroke="#f59e0b" stroke-width="3" />
+                    <circle cx="100" cy="80" r="12" fill="#3b82f6" />
+                    <path d="M 70 80 A 30 30 0 0 0 130 80" fill="none" stroke="#1f2438" stroke-width="2" stroke-dasharray="3" />
+                    <line x1="80" y1="20" x2="120" y2="20" stroke="#1f2438" stroke-width="4" />
+                `;
+            } else if (q.diagramType === "rolling") {
+                caption.textContent = "Rolling without Slipping (v = rω)";
+                svg.innerHTML = `
+                    <circle cx="100" cy="50" r="30" fill="none" stroke="#f59e0b" stroke-width="3" />
+                    <line x1="100" y1="50" x2="100" y2="20" stroke="#3b82f6" stroke-width="2" />
+                    <line x1="40" y1="80" x2="160" y2="80" stroke="#1f2438" stroke-width="4" />
+                    <circle cx="100" cy="50" r="4" fill="#fff" />
+                    <path d="M 140 40 A 40 40 0 0 1 140 70" fill="none" stroke="#fbbf24" stroke-width="3" />
+                </text>
+                `;
+            } else if (q.diagramType === "spherical") {
+                caption.textContent = "وصلة كروية فراغية (Spherical Ball joint)";
+                svg.innerHTML = `
+                    <circle cx="100" cy="60" r="22" fill="#222738" stroke="#1f2438" stroke-width="2" />
+                    <circle cx="100" cy="60" r="15" fill="#f59e0b" />
+                    <line x1="100" y1="60" x2="140" y2="30" stroke="#fbbf24" stroke-width="4" />
+                    <circle cx="100" cy="60" r="4" fill="#fff" />
+                `;
+            } else if (q.diagramType === "coord2D") {
+                caption.textContent = "احداثيات الحركة ثنائية الأبعاد (2D DOF)";
+                svg.innerHTML = `
+                    <line x1="30" y1="100" x2="170" y2="100" stroke="#1f2438" stroke-width="3" />
+                    <line x1="100" y1="110" x2="100" y2="20" stroke="#1f2438" stroke-width="3" />
+                    <rect x="70" y="40" width="50" height="30" rx="4" fill="#fbbf24" opacity="0.8" />
+                    <text x="160" y="115" fill="#9ca3af" font-size="10">X</text>
+                    <text x="90" y="30" fill="#9ca3af" font-size="10">Y</text>
+                `;
+            } else if (q.diagramType === "coord3D") {
+                caption.textContent = "احداثيات الحركة الفراغية ثلاثية الأبعاد (3D DOF)";
+                svg.innerHTML = `
+                    <line x1="100" y1="60" x2="170" y2="60" stroke="#1f2438" stroke-width="2" />
+                    <line x1="100" y1="60" x2="100" y2="10" stroke="#1f2438" stroke-width="2" />
+                    <line x1="100" y1="60" x2="50" y2="110" stroke="#1f2438" stroke-width="2" />
+                    <circle cx="100" cy="60" r="15" fill="#3b82f6" opacity="0.6" />
+                `;
+            } else if (q.diagramType === "gears") {
+                caption.textContent = "ميكانيزم تعشيق التروس (Gears Mesh)";
+                svg.innerHTML = `
+                    <circle cx="60" cy="60" r="25" fill="none" stroke="#f59e0b" stroke-width="4" stroke-dasharray="6" />
+                    <circle cx="120" cy="60" r="35" fill="none" stroke="#3b82f6" stroke-width="4" stroke-dasharray="8" />
+                    <circle cx="60" cy="60" r="4" fill="#fff" />
+                    <circle cx="120" cy="60" r="4" fill="#fff" />
+                `;
+            }
+        }
+
+        function submitAnswer(question, choiceKey) {
+            userAnswers[question.id] = choiceKey;
+            
+            const isCorrect = question.answer === choiceKey;
+            playChime(isCorrect);
+
+            const feedbackContainer = document.getElementById("instant-feedback");
+            const feedbackIcon = document.getElementById("feedback-icon");
+            const feedbackMsg = document.getElementById("feedback-message");
+
+            feedbackContainer.classList.remove("hidden");
+            
+            const successCheers = [
+                "عاش يا نمر! إجابتك هندسية صحيحة ١٠٠٪ 🚀",
+                "الله ينور عليك يا بشمهندس! خطوة أقرب للشهادة 🌟",
+                "ممتاز ومثالي! دقة متناهية في التحليل 🎯",
+                "وحش الكينماتيكا! استمر بنفس هذا الأداء الرائع 🔥"
+            ];
+
+            const wrongWarnings = [
+                "ركز يا هندسة! أعد التفكير في تلميح الحركة ⚠️",
+                "الإجابة غير صحيحة، ركز كويس عشان تقتنص الـ 100 💡",
+                "خطأ بسيط، كلي ثقة أنك ستعوضها في السؤال التالي 🛠️",
+                "محاولة تزيد من علمك! ركز على درجات الحرية في السؤال الجاي ✨"
+            ];
+
+            if (isCorrect) {
+                feedbackContainer.className = "p-4 rounded-xl border bg-emerald-500/10 border-emerald-500/20 text-emerald-400 flex items-center gap-3 animate-fadeIn";
+                feedbackIcon.innerHTML = `<i class="fa-solid fa-circle-check"></i>`;
+                feedbackMsg.textContent = successCheers[Math.floor(Math.random() * successCheers.length)];
+            } else {
+                feedbackContainer.className = "p-4 rounded-xl border bg-amber-500/10 border-amber-500/20 text-amber-400 flex items-center gap-3 animate-fadeIn";
+                feedbackIcon.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i>`;
+                feedbackMsg.textContent = wrongWarnings[Math.floor(Math.random() * wrongWarnings.length)];
+            }
+
+            buildQuestionDots();
+        }
+
+        function revealHint() {
+            const question = activeQuestions[currentQuestionIdx];
+            alert(`💡 تلميح النمر لمساعدتك للحل:\n\n${question.hint}`);
+        }
+
+        function navigateQuestion(direction) {
+            const nextIdx = currentQuestionIdx + direction;
+            
+            if (nextIdx >= 0 && nextIdx < activeQuestions.length) {
+                currentQuestionIdx = nextIdx;
+                renderActiveQuestion();
+                buildQuestionDots();
+            } else if (nextIdx >= activeQuestions.length) {
+                evaluateQuizResults();
+            }
+        }
+
+        function autoSubmitTest() {
+            alert("⏳ انتهى الوقت المخصص لهذا الجزء تماماً! سيتم نقل نتائجك للتحليل تلقائياً.");
+            evaluateQuizResults();
+        }
+
+        function evaluateQuizResults() {
+            clearInterval(timerInterval);
+
+            let correctCount = 0;
+            activeQuestions.forEach(q => {
+                if (userAnswers[q.id] === q.answer) {
+                    correctCount++;
+                }
+            });
+
+            const percentage = Math.round((correctCount / activeQuestions.length) * 100);
+            
+            document.getElementById("result-percentage").textContent = `${percentage}%`;
+            document.getElementById("result-raw").textContent = `${correctCount} من ${activeQuestions.length} صحيح`;
+            
+            const dashOffset = 314 - (314 * percentage / 100);
+            document.getElementById("result-circle").style.strokeDashoffset = dashOffset;
+
+            const studentName = document.getElementById("student-name").value.trim();
+            document.getElementById("result-student-name").textContent = studentName;
+
+            let gradeStr = "";
+            let adviceStr = "";
+            let badgeClass = "";
+
+            if (percentage === 100) {
+                gradeStr = "ممتاز مرتفع (امتياز كامل) 👑";
+                adviceStr = "لا يصدق! لقد التهمت مادة الكينماتيكا بالكامل كالنمر الحقيقي. م. مسلم ابراهيم وأ.د. أحمد سعيد يحيونك بشدة وتستحق شهادة التفوق والتقدير بجدارة فائقة!";
+                badgeClass = "bg-amber-500/10 border-amber-500/40 text-tiger-300 animate-bounce";
+                document.getElementById("btn-show-cert").classList.remove("hidden");
+                triggerConfettiEffect();
+            } else if (percentage >= 85) {
+                gradeStr = "ممتاز (Excellent) 🌟";
+                adviceStr = "رائع جداً يا بطل! درجتك ممتازة وحلك دقيق للغاية. أنت قاب قوسين أو أدنى من الدرجة النهائية المطلقة؛ راجع الأسئلة الخاطئة وحاول مجدداً لتقتنص الشهادة الذهبية!";
+                badgeClass = "bg-emerald-500/10 border-emerald-500/40 text-emerald-400";
+                document.getElementById("btn-show-cert").classList.add("hidden");
+            } else if (percentage >= 70) {
+                gradeStr = "جيد جداً (Very Good) 👍";
+                adviceStr = "مجهود هندسي رائع وحضور ذكي! مستواك جيد جداً، فقط ركز أكثر على معادلات جريبلر والقيد الزمني أثناء الحل لترتقي لمرتبة الامتياز.";
+                badgeClass = "bg-blue-500/10 border-blue-500/40 text-blue-400";
+                document.getElementById("btn-show-cert").classList.add("hidden");
+            } else if (percentage >= 50) {
+                gradeStr = "جيد (Good) ⚙️";
+                adviceStr = "لقد تخطيت حاجز النجاح، لكن طموحك كمهندس أكبر بكثير! ننصحك بإعادة دراسة الفصول ومراجعة ميكانيزمات Slider-Crank والتروس ثم المحاولة مرة أخرى.";
+                badgeClass = "bg-yellow-500/10 border-yellow-500/40 text-yellow-400";
+                document.getElementById("btn-show-cert").classList.add("hidden");
+            } else {
+                gradeStr = "مقبول / يحتاج دعم (Keep Learning) 🛠️";
+                adviceStr = "الكينماتيكا مادة ممتعة وتحتاج فقط إلى خيال أوسع في ربط الوصلات وحساب درجات الحرية. لا تقلق، اقرأ شروحات م. مسلم ومحاضرات د. أحمد سعيد وابدأ الاختبار من جديد!";
+                badgeClass = "bg-red-500/10 border-red-500/40 text-red-400";
+                document.getElementById("btn-show-cert").classList.add("hidden");
+            }
+
+            const appraisalBox = document.getElementById("result-appraisal-box");
+            appraisalBox.textContent = gradeStr;
+            appraisalBox.className = `px-4 py-1.5 rounded-full text-xs font-bold border ${badgeClass}`;
+            document.getElementById("result-grade").textContent = gradeStr;
+            document.getElementById("result-advice").textContent = adviceStr;
+
+            buildDetailedReview();
+
+            quizSec.classList.add("hidden");
+            resultsSec.classList.remove("hidden");
+        }
+
+        function buildDetailedReview() {
+            const container = document.getElementById("results-review-list");
+            container.innerHTML = "";
+
+            let correctCount = 0;
+            activeQuestions.forEach(q => {
+                const userAns = userAnswers[q.id];
+                const isCorrect = userAns === q.answer;
+                if (isCorrect) correctCount++;
+
+                const optKeys = ["a", "b", "c", "d"];
+                const correctOptText = q.options[optKeys.indexOf(q.answer)];
+                const userOptText = userAns ? q.options[optKeys.indexOf(userAns)] : "لم يتم الإجابة";
+
+                const item = document.createElement("div");
+                item.className = `p-4 rounded-xl border ${isCorrect ? 'bg-emerald-500/10 border-emerald-500/30' : 'bg-red-500/10 border-red-500/30'}`;
+                
+                item.innerHTML = `
+                    <div class="flex items-start gap-3">
+                        <div class="pt-1">
+                            ${isCorrect ? '<i class="fa-solid fa-circle-check text-emerald-500 text-xl"></i>' : '<i class="fa-solid fa-circle-xmark text-red-500 text-xl"></i>'}
+                        </div>
+                        <div class="w-full">
+                            <span class="text-xs font-bold ${isCorrect ? 'text-emerald-400' : 'text-red-400'} block mb-1">سؤال ${q.id}</span>
+                            <p class="text-gray-200 text-sm mb-2" dir="ltr">${q.text}</p>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs mb-3">
+                                <div class="bg-cyber-dark/50 p-2 rounded border border-cyber-border/40">
+                                    <span class="text-gray-500 block mb-1">إجابتك:</span>
+                                    <span class="${isCorrect ? 'text-emerald-300' : 'text-red-300'}" dir="ltr">${userOptText}</span>
+                                </div>
+                                <div class="bg-cyber-dark/50 p-2 rounded border border-cyber-border/40">
+                                    <span class="text-gray-500 block mb-1">الإجابة الصحيحة:</span>
+                                    <span class="text-emerald-300" dir="ltr">${correctOptText}</span>
+                                </div>
+                            </div>
+
+                            ${!isCorrect ? `
+                            <div class="bg-amber-500/10 p-2.5 rounded-lg border border-amber-500/20 text-xs text-amber-300">
+                                <strong>تفسير الحل:</strong> <span dir="ltr">${q.hint}</span>
+                            </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+
+            document.getElementById("review-score-stats").textContent = `إجابات صحيحة: ${correctCount} من ${activeQuestions.length}`;
+        }
+
+        function resetTest() {
+            resultsSec.classList.add("hidden");
+            landingSec.classList.remove("hidden");
+            document.getElementById("question-navigator-grid").innerHTML = "";
+            userAnswers = {};
+            currentQuestionIdx = 0;
+            
+            // stop confetti if running
+            const cvs = document.getElementById("confetti-canvas");
+            const ctx = cvs.getContext('2d');
+            ctx.clearRect(0, 0, cvs.width, cvs.height);
+        }
+
+        function viewCertificate() {
+            const studentName = document.getElementById("student-name").value.trim();
+            const date = new Date().toLocaleDateString('en-GB');
+            const serial = `TGR-${Math.floor(1000 + Math.random() * 9000)}-51`;
+            
+            document.getElementById("cert-student-name").textContent = studentName;
+            document.getElementById("cert-date").textContent = date;
+            document.getElementById("cert-serial").textContent = serial;
+
+            resultsSec.classList.add("hidden");
+            certificateSec.classList.remove("hidden");
+        }
+
+        function backToResults() {
+            certificateSec.classList.add("hidden");
+            resultsSec.classList.remove("hidden");
+        }
+
+        function printCertificate() {
+            window.print();
+        }
+
+        // --- Simplified TTS fallback for reading questions ---
+        function triggerTTS() {
+            if ('speechSynthesis' in window) {
+                const question = activeQuestions[currentQuestionIdx];
+                const text = question.text;
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.9;
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("للأسف، متصفحك لا يدعم قراءة النصوص صوتياً.");
+            }
+        }
+
+        // --- Confetti particle system ---
+        let confettiParticles = [];
+        function triggerConfettiEffect() {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            
+            const colors = ['#f59e0b', '#3b82f6', '#10b981', '#ef4444', '#ffffff'];
+            
+            for (let i = 0; i < 150; i++) {
+                confettiParticles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    r: Math.random() * 6 + 2,
+                    dx: Math.random() * 4 - 2,
+                    dy: Math.random() * 5 + 2,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    tilt: Math.floor(Math.random() * 10) - 10,
+                    tiltAngleInc: (Math.random() * 0.07) + 0.05,
+                    tiltAngle: 0
+                });
+            }
+
+            function renderConfetti() {
+                requestAnimationFrame(renderConfetti);
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                confettiParticles.forEach((p, index) => {
+                    p.tiltAngle += p.tiltAngleInc;
+                    p.y += p.dy;
+                    p.x += p.dx;
+                    
+                    ctx.beginPath();
+                    ctx.lineWidth = p.r;
+                    ctx.strokeStyle = p.color;
+                    ctx.moveTo(p.x + p.tilt + p.r, p.y);
+                    ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r);
+                    ctx.stroke();
+
+                    if (p.y > canvas.height) {
+                        confettiParticles[index].y = -10;
+                        confettiParticles[index].x = Math.random() * canvas.width;
+                    }
+                });
+            }
+            renderConfetti();
+        }
+
+        const ARABIC_TRANSLATIONS = {
+            1: { q: "ما هو التركيز الأساسي للكينماتيكا؟", h: "الكينماتيكا تدرس هندسة الحركة (الموضع، السرعة، التسارع) مع إهمال القوى المسببة لها." },
+            2: { q: "أي مما يلي ليس من المتغيرات الكينماتيكية الأساسية؟", h: "القوة تُدرس ضمن الديناميكا، وليس هندسة الحركة." },
+            3: { q: "التعريف الرياضي للسرعة هو:", h: "السرعة هي المشتقة الأولى للمسافة بالنسبة للزمن." },
+            4: { q: "التسارع أو العجلة يُعرّف بأنه:", h: "التسارع هو معدل تغير السرعة بالنسبة للزمن." },
+            5: { q: "أي طريقة تحليل كينماتيكي تُعتبر بطيئة ودقتها محدودة؟", h: "رسم المتجهات بالطرق البيانية التقليدية يفتقر للدقة الفائقة." },
+            6: { q: "ما هي الميزة الرئيسية للكينماتيكا بمساعدة الحاسوب؟", h: "إمكانية التكرار وتعديل أبعاد التصميم للحصول على نتائج فورية." },
+            7: { q: "في SolidWorks، أي نوع دراسة يوفر محاكاة كينماتيكية وديناميكية كاملة؟", h: "Motion Analysis هو الوحدة الأقوى التي تحسب الاحتكاك والفيزياء بالكامل." },
+            8: { q: "أي دراسة حركة في SolidWorks هي الأسرع ولكن بدون فيزياء؟", h: "الأنيمشن تنتقل بين الإطارات بصرياً دون حسابات قوى." },
+            9: { q: "ما هي الدقة النموذجية في برامج التحليل الكينماتيكي؟", h: "دقة 64 بت (Double Precision) هي المعيار الهندسي." },
+            10: { q: "أي تطبيق صناعي يستخدم الكينماتيكا لراحة الركوب؟", h: "السيارات، حيث تحدد الوصلات جودة الركوب في أنظمة التعليق." },
+            11: { q: "في تصميم تعليق السيارات، يساعد التحليل الكينماتيكي في التحكم في:", h: "زاوية انحناء الإطار (Camber) تتحكم بها أطوال وصلات التعليق." },
+            12: { q: "الخطوة الأولى في التحليل الكينماتيكي هي:", h: "تحديد وتعريف المشكلة بوضوح." },
+            13: { q: "أي مما يلي ليس من قدرات SolidWorks الرئيسية؟", h: "الاقتصار على الحسابات اليدوية (البرنامج مؤتمت بالكامل)." },
+            14: { q: "تطبيقات الروبوتات للتحليل الكينماتيكي تشمل:", h: "تخطيط مسارات ذراع الروبوت والتحكم في موقعه الميكانيكي." },
+            15: { q: "ماذا تدرس الكينماتيكا بشكل عام؟", h: "الموضع والسرعة والعجلة فقط." },
+            16: { q: "كم عدد درجات الحرية لجسم صلب في الفراغ الـ 3D؟", h: "6 درجات: 3 حركات انتقالية و 3 دورانية." },
+            17: { q: "في مستوى 2D، كم عدد درجات الحرية لجسم صلب؟", h: "3 درجات: انتقال في X و Y، ودوران حول محورهما." },
+            18: { q: "تتكون الـ 3 درجات في المستوى 2D من:", h: "حركتين انتقاليتين (Translation) وحركة دورانية (Rotation)." },
+            19: { q: "إذا كانت درجات الحرية (DOF) تساوي صفر، فالنظام هو:", h: "الهيكل الذي لا يمكنه التحرك (Structure)." },
+            20: { q: "آلية لها DOF = 1 تحتاج إلى:", h: "كل درجة حرية تتطلب مدخلاً محركاً واحداً للتحكم بها." },
+            21: { q: "ماذا تحسب معادلة جريبلر؟", h: "تُحسب درجات الحرية (Mobility) بناءً على الوصلات والمفاصل." },
+            22: { q: "معادلة جريبلر للمستوى هي:", h: "DOF = 3(n-1) - 2j1 - j2" },
+            23: { q: "في معادلة جريبلر، يمثل حرف 'n':", h: "إجمالي عدد الوصلات بما فيها الأرضية (Ground)." },
+            24: { q: "في معادلة جريبلر، يمثل 'j1':", h: "المفاصل ذات درجة الحرية الواحدة (1-DOF)." },
+            25: { q: "ميكانيزم 'Four-bar linkage' يمتلك كم وصلة؟", h: "4 وصلات (الذراع، القارنة، المتأرجح، والأرضية)." },
+            26: { q: "آلية رباعية بـ 4 مفاصل دوارة، كم درجة حريتها؟", h: "باستخدام المعادلة، تملك درجة حرية واحدة (1 DOF)." },
+            27: { q: "ميكانيزم المكبس (Slider-crank) يمتلك عادةً:", h: "درجة حرية واحدة (كما في محرك السيارات)." },
+            28: { q: "إذا نتج من جريبلر رقم أصغر من 0، فالنظام:", h: "مقيد بشكل مفرط (Overconstrained)." },
+            29: { q: "المفصل الدوار يزيل كم درجة حرية؟", h: "يزيل درجتين من الحركة في مستوى 2D، سامحاً بالدوران فقط." },
+            30: { q: "المفصل المنزلق (Prismatic) يسمح بـ:", h: "التحرك الخطي والانتقال فقط (Translation)." },
+            31: { q: "أي مفصل يستخدم في مفصلة الباب؟", h: "المفصل الدوار (Revolute)." },
+            32: { q: "المفصل الكروي (Spherical) يمتلك كم درجة حرية؟", h: "3 درجات دوران في الفراغ الثُلاثي." },
+            33: { q: "في SolidWorks، أي قيد يُستخدم لعمل مفصل دوار؟", h: "متحد المركز (Concentric) + متطابق (Coincident)." },
+            34: { q: "ميكانيزم الكامة والتابع (Cam-follower) هو مثال على:", h: "القيود المرتفعة (Higher pair) ذات التماس النقطي." },
+            35: { q: "تلامس تعشيق التروس يصنف كـ:", h: "تلامس خطي ويعتبر زوجًا عاليًا (Higher pair)." },
+            36: { q: "أداة SolidWorks لاكتشاف القيود المتعارضة هي:", h: "MateXpert تقوم بتشخيص وحل التداخلات." },
+            37: { q: "أداة Move Component في SolidWorks تُستخدم لـ:", h: "لاختبار حركة الأجزاء الميكانيكية بالماوس يدوياً." },
+            38: { q: "الذراع الروبوتي يتطلب غالباً:", h: "درجات حرية 3 أو أكثر للوصول للنقاط الفراغية المطلوبة." },
+            39: { q: "ميكانيزم الترس التفاضلي (Differential) يمتلك:", h: "2 درجات حرية." },
+            40: { q: "القيود السفلية (Lower pairs) تعتمد على:", h: "التلامس السطحي الواسع (Surface contact)." },
+            41: { q: "الحركة في خط مستقيم تسمى:", h: "حركة خطية (Rectilinear)." },
+            42: { q: "تأرجح البندول يعتبر مثالاً على:", h: "الحركة المنحنية (Curvilinear)." },
+            43: { q: "دوران عمود المحرك يسمى:", h: "حركة دورانية (Rotary motion)." },
+            44: { q: "الجسم الحر في الفضاء الثلاثي يمتلك:", h: "6 درجات حرية (6 DOF)." },
+            45: { q: "الآلية الرباعية هي مثال على:", h: "الحركة المقيدة جزئياً (Partially constrained)." },
+            46: { q: "جسر العبور المعدني (Truss) هو مثال على:", h: "منشأة مقيدة بالكامل (لا يمكنها الحركة)." },
+            47: { q: "الحركة الدورية (Cyclic) تتسم بـ:", h: "تكرار نمط حركتها بمرور الزمن بشكل ثابت." },
+            48: { q: "أي مما يلي مثال على حركة غير دورية؟", h: "عجلات هبوط الطائرات تتحرك مرة واحدة عند الإقلاع." },
+            49: { q: "القيود الهولونومية يعبّر عنها بمعادلات تحتوي:", h: "إحداثيات الموضع (Position) فقط." },
+            50: { q: "القيود غير الهولونومية تحتوي على معادلات لـ:", h: "السرعات، ولا يمكن مكاملتها لاستخراج الموضع مباشرة." },
+            51: { q: "التدحرج بدون انزلاق هو مثال على:", h: "قيد غير هولونومي يربط السرعة الخطية بالدورانية." },
+            52: { q: "معادلة قيد التدحرج بدون انزلاق هي:", h: "السرعة تساوي نصف القطر مضروباً في السرعة الزاوية (v = rω)." },
+            53: { q: "القيود السكليرونومية (Scleronomic) هي:", h: "القيود غير المعتمدة على الزمن (مستقلة عن الوقت)." },
+            54: { q: "القيود الرينومية (Rheonomic) هي:", h: "القيود التي يتواجد بها الزمن (Time) بشكل صريح." },
+            55: { q: "البندول ذو الطول الثابت هو قيد:", h: "سكليرونومي (طوله لا يتغير بمرور الزمن)." },
+            56: { q: "البندول الذي يَقصر حبله مع مرور الوقت هو:", h: "قيد رينومي (يتغير مع الزمن صراحة)." },
+            57: { q: "الشرط الرياضي للقيد السكليرونومي هو:", h: "المشتقة الجزئية للقيد بالنسبة للزمن تساوي صفر." },
+            58: { q: "القيود السكليرونومية تحافظ على:", h: "الطاقة الميكانيكية الإجمالية في الأنظمة المحافظة." },
+            59: { q: "كم عدد درجات الحرية للمفصل الدوار؟", h: "درجة حرية واحدة (1-DOF)." },
+            60: { q: "درجة حرية المفصل الدوار تمثل:", h: "الدوران حول محور المفصل فقط." },
+            61: { q: "المفصل المنزلق يسحب كم درجة حرية فراغياً؟", h: "يُقيّد 5 درجات فراغية تاركاً خط انزلاق واحد." },
+            62: { q: "المفصل الأسطواني (Cylindrical) يسمح بـ:", h: "الدوران والانتقال على طول نفس المحور (مثل مكبس هيدروليك)." },
+            63: { q: "كم درجة حرية للمفصل الأسطواني؟", h: "درجتين (2-DOF)." },
+            64: { q: "المفصل الكروي (Spherical) يسمح بـ:", h: "3 حركات دورانية في الفراغ (ولا يسمح بالانتقال)." },
+            65: { q: "أي قيد SolidWorks يُستخدم للمفصل المنزلق؟", h: "التطابق المستوي (Coincident) يمنع الدوران." },
+            66: { q: "القاعدة الأولى لتجميع القيود في SolidWorks هي:", h: "تثبيت الأرضية أولاً (Fix one component)." },
+            67: { q: "مبدأ القيود الدنيا (Minimal constraint) يعني:", h: "استخدام أقل عدد ممكن من القيود اللازمة دون إفراط." },
+            68: { q: "كثرة القيود في SolidWorks تؤدي إلى:", h: "أخطاء حمراء وصعوبة في الحل (Cannot solve)." },
+            69: { q: "نقص القيود يؤدي إلى:", h: "انفلات الأجزاء وحركتها عشوائياً خارج المسار." },
+            70: { q: "القيود الفيزيائية في محاكاة SolidWorks تعتمد على:", h: "الحساب الفعلي للتصادم بين مجسمات الأجسام المتلامسة." },
+            71: { q: "القيود الافتراضية (Virtual constraints) تشمل:", h: "المحركات والمسارات المرسومة رياضياً لتوجيه الحركة." },
+            72: { q: "في التحليل الكينماتيكي، أي القيود تُفضل؟", h: "القيود الافتراضية لأنها لا تثقل المعالج وأسرع." },
+            73: { q: "القيود الفيزيائية من حيث المعالجة الحاسوبية تعتبر:", h: "عنيفة وتحتاج أجهزة قوية لمعالجة التلامس الفعلي." },
+            74: { q: "الهدف الرئيسي للمخطط الكينماتيكي هو:", h: "تبسيط المجسمات لإظهار المراكز والمفاصل الهندسية للتحليل." },
+            75: { q: "تُرسم الوصلات في المخططات الكينماتيكية كـ:", h: "خطوط مستقيمة بسيطة تعبر عن الأطوال." },
+            76: { q: "يُرمز للمفاصل الدوارة في المخطط بـ:", h: "دوائر صغيرة عند تقاطع الخطوط الهيكلية." },
+            77: { q: "يُرمز للمفاصل المنزلقة في المخطط بـ:", h: "مستطيل صغير يتحرك على خط." },
+            78: { q: "في المخططات الكينماتيكية، يشار للأرض (Ground) بـ:", h: "خطوط متوازية مهشرة تدل على التثبيت الكلي." },
+            79: { q: "عند رسم مخطط كينماتيكي، الأطوال يجب أن تكون:", h: "بمقياس رسم دقيق أو مكتوب عليها الأبعاد الهندسية." },
+            80: { q: "في المخططات الكينماتيكية، ترقيم الوصلات يبدأ بـ:", h: "تأخذ الأرض الثابتة دائماً رقم 1 كمرجع الحركة." },
+            81: { q: "عادة تسمى المفاصل في المخططات بـ:", h: "أحرف إنجليزية (A, B, C...)." },
+            82: { q: "كم وصلة في ميكانيزم الـ Slider-crank؟", h: "4 وصلات: كرنك، ذراع متصل، مكبس، والأرض." },
+            83: { q: "في الـ Slider-crank المكبس يعتبر:", h: "وصلة منزلقة (Translating link)." },
+            84: { q: "تُستخدم تقنية الـ Skeleton sketch في SolidWorks لـ:", h: "التأكد من التجميع والحركة السريعة في البُعد الثنائي قبل التصميم المجسم." },
+            85: { q: "من فوائد الـ Skeleton sketch:", h: "التغيير السريع جداً للأبعاد ورؤية الاستجابة الحركية فوراً." },
+            86: { q: "في السكتش الهيكلي، التخطيط 2D يوضح:", h: "العلاقات الكينماتيكية الأساسية قبل تكوين مجسم 3D المعقد." },
+            87: { q: "التحقق الهندسي (Geometric verification) يشمل:", h: "قياس أطوال الوصلات ومقارنتها بالمواصفات المصممة." },
+            88: { q: "التحقق الكينماتيكي يشمل:", h: "حساب الـ DOF النظرية ومقارنتها بالسلوك الفعلي." },
+            89: { q: "التحقق من الحركة (Motion validation) يتضمن:", h: "تشغيل البرنامج المحرك (Motor) ومراقبة المخرجات." },
+            90: { q: "النقاط الميتة (Toggle positions) في الآلية هي:", h: "مواقع تتقاطع فيها الزوايا بحيث قد تتوقف الآلية عن الحركة أو تنعكس." },
+            91: { q: "احسب DOF لآلية حيث الوصلات n=6 والمفاصل j1=7.", h: "DOF = 3(5) - 14 = 1" },
+            92: { q: "احسب DOF لآلية بـ n=5, j1=6, j2=1.", h: "الناتج رياضيًا -1، مما يعني أن المنشأ مقيد بشكل زائد (Overconstrained)." },
+            93: { q: "آلية لها درجتي حرية (DOF = 2) تتطلب:", h: "محركين ومدخلين للتحكم في الوجهة النهائية." },
+            94: { q: "أي مفصل يُستخدم في الأسطوانات الهيدروليكية؟", h: "المفصل المنزلق (Prismatic) لخروج ودخول المكبس." },
+            95: { q: "منصة ستيوارت الروبوتية (Stewart) تمتلك عادةً:", h: "6 درجات حرية تسمح بالتحكم الفراغي الكلي 3D." },
+            96: { q: "ميكانيزم دافع جنيف (Geneva drive) يتسم بـ:", h: "الحركة المتقطعة للتروس (Intermittent motion)." },
+            97: { q: "لمنع الدوران والسماح بالانزلاق في SolidWorks، نستخدم:", h: "القيد المنزلق (Prismatic Joint)." },
+            98: { q: "ميكانيزم الوصلة الاسكتلندية (Scotch yoke) يحول:", h: "الحركة الدورانية إلى حركة خطية ترددية ناعمة." },
+            99: { q: "رسغ الذراع الروبوتي يستخدم غالباً قيود:", h: "دوارة أو كروية لتمكين الالتفاف والدوران الزاوي للأداة." },
+            100: { q: "روبوت صناعي ذو 6 درجات حرية (6-DOF) يمكنه:", h: "الوصول لأي موضع وأي زاوية استهداف (Orientation) في الفراغ." }
+        };
+
+        function toggleQuestionBank() {
+            const container = document.getElementById("question-bank-container");
+            container.classList.toggle("hidden");
+            
+            // Render it only when opened the first time
+            if (!container.classList.contains("hidden") && document.getElementById("qb-loading-state")) {
+                populateQuestionBank();
+            }
+        }
+
+        function populateQuestionBank() {
+            const container = document.getElementById("question-bank-container");
+            container.innerHTML = "";
+            
+            QUIZ_DATABASE.forEach(q => {
+                const trans = ARABIC_TRANSLATIONS[q.id] || { q: "الترجمة غير متوفرة حالياً", h: "ترجمة الشرح غير متوفرة" };
+                
+                const optKeys = ["a", "b", "c", "d"];
+                const correctOptIndex = optKeys.indexOf(q.answer);
+                const correctOptText = q.options[correctOptIndex];
+                
+                const card = document.createElement("div");
+                card.className = "bg-cyber-dark/80 p-5 rounded-2xl border border-cyber-border mb-4 hover:border-tiger-500/30 transition-all shadow-md";
+                card.innerHTML = `
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3 mb-3 border-b border-cyber-border/60 pb-3">
+                        <span class="bg-tiger-500/20 text-tiger-400 font-bold px-3 py-1.5 rounded-lg text-sm border border-tiger-500/30 whitespace-nowrap">سؤال ${q.id}</span>
+                        <span class="text-tiger-400 text-sm md:text-base font-bold">${trans.q}</span>
+                    </div>
+                    <div class="text-gray-300 text-base mb-4 font-semibold select-text bg-cyber-card p-3 rounded-lg border border-cyber-border/40" dir="ltr">${q.text}</div>
+                    
+                    <div class="flex items-start gap-3 mb-4 text-emerald-400 text-sm font-bold bg-emerald-500/10 p-3 rounded-lg border border-emerald-500/20">
+                        <i class="fa-solid fa-check-circle mt-0.5 text-lg"></i>
+                        <div class="w-full">
+                            <span class="text-xs text-emerald-500/80 block mb-1">الإجابة الصحيحة (Correct Answer):</span>
+                            <div dir="ltr" class="text-emerald-300">${correctOptText}</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-amber-500/10 border border-amber-500/20 p-4 rounded-xl text-amber-300 text-sm relative overflow-hidden">
+                        <div class="absolute -left-2 -top-2 opacity-10 text-4xl"><i class="fa-solid fa-lightbulb"></i></div>
+                        <strong class="flex items-center gap-2 mb-2"><i class="fa-solid fa-lightbulb text-amber-400"></i> الشرح والتفسير (Explanation):</strong> 
+                        <p class="leading-relaxed mb-2 text-justify">${trans.h}</p>
+                        <span dir="ltr" class="text-gray-400 text-xs mt-1 block border-t border-amber-500/20 pt-2">${q.hint}</span>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Initialize layout on load
+        window.onload = () => {
+            initLanding();
+        };
+
+        // start drawing loop
+        animateSimulator();
+    </script>
+</body>
+</html>
